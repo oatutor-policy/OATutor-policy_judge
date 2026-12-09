@@ -61,8 +61,11 @@ jobs:
           FIREBASE_CONFIG: ${{ secrets.STAGING_FIREBASE_CONFIG }}
         run: |
           if [ -z "$FIREBASE_CONFIG" ]; then
-            echo "::error::Secret STAGING_FIREBASE_CONFIG is not set for this repo/org. Ask the team for the lab Firebase config (Q9/Q15)."
-            exit 1
+            # DEMO BUILD: no secret -> placeholder config + logging OFF.
+            # Never send participants to a build with this warning (no data!).
+            echo "::warning::DEMO BUILD, NOTHING IS LOGGED: secret STAGING_FIREBASE_CONFIG is not set (Q9/Q15). Do not use this deploy for participants."
+            echo "REACT_APP_DISABLE_FIREBASE=true" >> "$GITHUB_ENV"
+            FIREBASE_CONFIG='{ apiKey: "[apikey]", projectId: "[projId]" }'
           fi
           printf 'const config = %s;\nexport default config;\n' "$FIREBASE_CONFIG" > src/config/firebaseConfig.js
 

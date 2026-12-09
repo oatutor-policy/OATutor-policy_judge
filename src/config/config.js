@@ -40,7 +40,9 @@ const SHOW_COPYRIGHT = false;
  * feedback, user interactions, and site logs.
  * @type {boolean}
  */
-const ENABLE_FIREBASE = true;
+// policy fork: REACT_APP_DISABLE_FIREBASE=true turns it off (demo build without
+// the Firebase secret, set by the deploy workflow). Unset = upstream behaviour.
+const ENABLE_FIREBASE = process.env.REACT_APP_DISABLE_FIREBASE !== "true";
 
 /**
  * If ENABLE_FIREBASE, indicates whether the site should use Firebase to store, process, and analyze general user
