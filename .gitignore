@@ -59,3 +59,7 @@ aws/aiAgentGeneration/documents/assets/tables/**
 # Keep all raw PDFs / nested course folders out of git (local drop-in only)
 aws/aiAgentGeneration/documents/raw/**
 !aws/aiAgentGeneration/documents/raw/.gitkeep
+
+# policy study: Tooling input copies
+content-files/build/
+__pycache__/
