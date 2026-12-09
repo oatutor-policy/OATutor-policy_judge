@@ -1,0 +1,16 @@
+{
+    "id": "a546503policyJa",
+    "stepAnswer": [
+        "Only getting the answer from the AI tutor counts against my mastery"
+    ],
+    "problemType": "MultipleChoice",
+    "stepTitle": "PLACEHOLDER: Which rule applies to the AI tutor in the practice part?",
+    "stepBody": "",
+    "answerType": "string",
+    "variabilization": {},
+    "choices": [
+        "Opening the AI tutor counts against my mastery",
+        "Only getting the answer from the AI tutor counts against my mastery",
+        "Using the AI tutor never counts against my mastery"
+    ]
+}

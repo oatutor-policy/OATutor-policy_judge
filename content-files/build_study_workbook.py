@@ -57,8 +57,13 @@ OPTIONS = [POLICIES[a][0] for a in ("0", "J", "1")]
 
 def problem(name, title, body, kc, question, choices, answer, note):
     row = dict.fromkeys(COLUMNS, "")
+    # OER src is required on the problem row: without it the Tooling validator
+    # rejects the problem ("Problem OER src missing") and drops the lesson.
+    # Same attribution OATutor uses for its own authored rows.
     p = dict(row, **{"Problem Name": name, "Row Type": "problem", "Title": title,
-                     "Body Text": body, "openstax KC": kc, "Note": note})
+                     "Body Text": body, "openstax KC": kc, "Note": note,
+                     "OER src": "https://OATutor.io <OATutor>",
+                     "License": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>"})
     s = dict(row, **{"Problem Name": name, "Row Type": "step", "Title": question,
                      "Answer": answer, "answerType": "mc",
                      "mcChoices": "|".join(choices)})

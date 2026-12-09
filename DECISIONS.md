@@ -12,11 +12,11 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 
 | # | Decision | Flag / where | Commit | Grill |
 |---|----------|--------------|--------|-------|
-| 1 | Three arms differ only in `chat_penalty_mode`: 0 = `OnOpen`, J = `AnswerReveal`, 1 = `Never` | `chat_penalty_mode` (upstream) | pending | Q3, Q5 |
+| 1 | Three arms differ only in `chat_penalty_mode`: 0 = `OnOpen`, J = `AnswerReveal`, 1 = `Never` | `chat_penalty_mode` (upstream) | `5c014a0253` | Q3, Q5 |
 | 2 | 6 branches = arm × subject order, seeded from the Prolific PID (fallback `oats_user_id`); simple randomisation | meta-lesson `choose: 1` | pending | Q3, Q5 |
 | 3 | Hints off on every lesson | `giveStuHints`, `giveHintOnIncorrect`, `giveDynamicHint` = false | pending | Q11 |
-| 4 | Mastery threshold 0.95, BKT 0.1/0.1/0.1/0.1 (upstream defaults, pinned) | study build script | pending | Q5, Q19b |
-| 5 | Tutor prompt `PROMPTv2b.txt` + model `gpt-4o`, identical across arms | `chat_prompt`, `chat_model` | pending | Q18 |
+| 4 | Mastery threshold 0.95, BKT 0.1/0.1/0.1/0.1 (upstream defaults, pinned) | study build script | `5c014a0253` | Q5, Q19b |
+| 5 | Tutor prompt `PROMPTv2b.txt` + model `gpt-4o`, identical across arms | `chat_prompt`, `chat_model` | `5c014a0253` | Q18 |
 | 6 | Pre/Post: no feedback, no mastery bar/update, chat off | Meta tags | pending | Q5, Q21 |
 | 7 | KC suffix `_pre` / `_acq` / `_post` so pre/practice/post don't share BKT state | `openstax KC` column | pending | Q20 |
 | 8 | Practice runs a fixed 5 items; the mastery bar still shows BKT | `fixedLength` (new) | pending | Q4 |
@@ -26,5 +26,5 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 | 12 | No lesson names shown; neutral transition screen; navigation hidden | — | pending | Q14 |
 | 13 | Completion screen with Prolific code | — | pending | Q8 |
 | 14 | Consent gate (placeholder text until the protocol is settled) | — | pending | Q7 |
-| 16 | Branch order: Pre A → Pre B → Policy → Practice A → Practice B → Post A → Post B → Recall (pre/post are one tab per subject, so not one mixed lesson as Q5 sketches); arm only in `metaId`; `_spare` unreachable | `scripts/buildStudyCoursePlans.js`, `scripts/studyArms.json` | pending | Q5, Q14 |
+| 16 | Branch order: Pre A → Pre B → Policy → Practice A → Practice B → Post A → Post B → Recall (pre/post are one tab per subject, so not one mixed lesson as Q5 sketches); arm only in `metaId`; `_spare` unreachable | `scripts/buildStudyCoursePlans.js`, `scripts/studyArms.json` | `5c014a0253` | Q5, Q14 |
 | 15 | Outside-help logging (tab switches, paste length) — off until Pardos decides | `logOutsideHelp` (new) | pending | Q13 |

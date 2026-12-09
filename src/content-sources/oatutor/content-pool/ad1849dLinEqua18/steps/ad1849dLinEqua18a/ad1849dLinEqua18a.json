@@ -1,0 +1,12 @@
+{
+    "id": "ad1849dLinEqua18a",
+    "stepAnswer": [
+        "$$-4$$"
+    ],
+    "problemType": "TextBox",
+    "stepTitle": "Identifying the y-intercept",
+    "stepBody": "Identify the y-intercept given the equation y=-(3/4)x-4.",
+    "answerType": "arithmetic",
+    "variabilization": {},
+    "answerLatex": "$$-4$$"
+}

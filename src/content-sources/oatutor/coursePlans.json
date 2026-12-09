@@ -1,0 +1,388 @@
+[
+    {
+        "courseName": "Study",
+        "language": "en",
+        "courseOER": "https://openstax.org/details/books/college-algebra-2e <OpenStax: College Algebra>",
+        "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
+        "prolificCompletionCode": "TEST-POLICY",
+        "lessons": [
+            {
+                "id": "2kE22M2T-o1jm-2cdk1BdTyq",
+                "name": "Lesson CollegeAlgebra_pretest",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "find_a_linear_equation_pre": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuFeedback": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "pre-CollegeAlgebra",
+                "displayName": "Warm-up"
+            },
+            {
+                "id": "72QiMWk0-GBNI-LNqsCwRU9l",
+                "name": "Lesson CollegeAlgebra_posttest",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "find_a_linear_equation_post": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuFeedback": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "post-CollegeAlgebra",
+                "displayName": "Check"
+            },
+            {
+                "id": "2rqmAcAc-dPc7-FNuOjOOlRm",
+                "name": "Lesson Stats_pretest",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "probability_terminology_pre": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuFeedback": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "pre-Stats",
+                "displayName": "Warm-up"
+            },
+            {
+                "id": "1P5eQ1Xa-Y1FS-GlxTNBrP1E",
+                "name": "Lesson Stats_posttest",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "probability_terminology_post": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuFeedback": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "post-Stats",
+                "displayName": "Check"
+            },
+            {
+                "id": "0hYoDnAV-v1Ze-3v6L0n5J7Y",
+                "name": "Lesson Recall",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_recall": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": false,
+                "metaId": "recall",
+                "displayName": "Last question"
+            },
+            {
+                "id": "5aVQVTdN-QpXz-DtkHsIHW4j",
+                "name": "Lesson Policy",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_check_0": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true,
+                "metaId": "policy-0",
+                "displayName": "Instructions"
+            },
+            {
+                "id": "4DLgFnew-w4Rl-BdvVFJBW9t",
+                "name": "Lesson CollegeAlgebra_practice",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "find_a_linear_equation_acq": 0.95
+                },
+                "fixedLength": true,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "practice-CollegeAlgebra-0",
+                "displayName": "Practice",
+                "chat_penalty_mode": "OnOpen",
+                "chat_prompt": "PROMPTv2b.txt",
+                "chat_model": "gpt-4o"
+            },
+            {
+                "id": "5jY6JkhE-O2Lr-Sa7gHYgvD8",
+                "name": "Lesson Stats_practice",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "probability_terminology_acq": 0.95
+                },
+                "fixedLength": true,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "practice-Stats-0",
+                "displayName": "Practice",
+                "chat_penalty_mode": "OnOpen",
+                "chat_prompt": "PROMPTv2b.txt",
+                "chat_model": "gpt-4o"
+            },
+            {
+                "id": "1frWfM5t-nvXf-aY5FpJHW5R",
+                "name": "Lesson Policy",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_check_1": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true,
+                "metaId": "policy-1",
+                "displayName": "Instructions"
+            },
+            {
+                "id": "4DLgFnew-w4Rl-BdvVFJBW9t",
+                "name": "Lesson CollegeAlgebra_practice",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "find_a_linear_equation_acq": 0.95
+                },
+                "fixedLength": true,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "practice-CollegeAlgebra-1",
+                "displayName": "Practice",
+                "chat_penalty_mode": "Never",
+                "chat_prompt": "PROMPTv2b.txt",
+                "chat_model": "gpt-4o"
+            },
+            {
+                "id": "5jY6JkhE-O2Lr-Sa7gHYgvD8",
+                "name": "Lesson Stats_practice",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "probability_terminology_acq": 0.95
+                },
+                "fixedLength": true,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "practice-Stats-1",
+                "displayName": "Practice",
+                "chat_penalty_mode": "Never",
+                "chat_prompt": "PROMPTv2b.txt",
+                "chat_model": "gpt-4o"
+            },
+            {
+                "id": "7OJgVnQM-7Auu-6UElcYLb7z",
+                "name": "Lesson Policy",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_check_j": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true,
+                "metaId": "policy-J",
+                "displayName": "Instructions"
+            },
+            {
+                "id": "4DLgFnew-w4Rl-BdvVFJBW9t",
+                "name": "Lesson CollegeAlgebra_practice",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "find_a_linear_equation_acq": 0.95
+                },
+                "fixedLength": true,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "practice-CollegeAlgebra-J",
+                "displayName": "Practice",
+                "chat_penalty_mode": "AnswerReveal",
+                "chat_prompt": "PROMPTv2b.txt",
+                "chat_model": "gpt-4o"
+            },
+            {
+                "id": "5jY6JkhE-O2Lr-Sa7gHYgvD8",
+                "name": "Lesson Stats_practice",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "probability_terminology_acq": 0.95
+                },
+                "fixedLength": true,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "metaId": "practice-Stats-J",
+                "displayName": "Practice",
+                "chat_penalty_mode": "AnswerReveal",
+                "chat_prompt": "PROMPTv2b.txt",
+                "chat_model": "gpt-4o"
+            }
+        ],
+        "metaLessons": [
+            {
+                "id": "study",
+                "type": "meta_lesson",
+                "name": "Study",
+                "order": "random",
+                "choose": "1",
+                "lessons": [
+                    "branch-0-CS",
+                    "branch-0-SC",
+                    "branch-1-CS",
+                    "branch-1-SC",
+                    "branch-J-CS",
+                    "branch-J-SC"
+                ]
+            },
+            {
+                "id": "branch-0-CS",
+                "type": "meta_lesson",
+                "name": "Study",
+                "order": "sequence",
+                "choose": "all",
+                "lessons": [
+                    "pre-CollegeAlgebra",
+                    "pre-Stats",
+                    "policy-0",
+                    "practice-CollegeAlgebra-0",
+                    "practice-Stats-0",
+                    "post-CollegeAlgebra",
+                    "post-Stats",
+                    "recall"
+                ]
+            },
+            {
+                "id": "branch-0-SC",
+                "type": "meta_lesson",
+                "name": "Study",
+                "order": "sequence",
+                "choose": "all",
+                "lessons": [
+                    "pre-Stats",
+                    "pre-CollegeAlgebra",
+                    "policy-0",
+                    "practice-Stats-0",
+                    "practice-CollegeAlgebra-0",
+                    "post-Stats",
+                    "post-CollegeAlgebra",
+                    "recall"
+                ]
+            },
+            {
+                "id": "branch-1-CS",
+                "type": "meta_lesson",
+                "name": "Study",
+                "order": "sequence",
+                "choose": "all",
+                "lessons": [
+                    "pre-CollegeAlgebra",
+                    "pre-Stats",
+                    "policy-1",
+                    "practice-CollegeAlgebra-1",
+                    "practice-Stats-1",
+                    "post-CollegeAlgebra",
+                    "post-Stats",
+                    "recall"
+                ]
+            },
+            {
+                "id": "branch-1-SC",
+                "type": "meta_lesson",
+                "name": "Study",
+                "order": "sequence",
+                "choose": "all",
+                "lessons": [
+                    "pre-Stats",
+                    "pre-CollegeAlgebra",
+                    "policy-1",
+                    "practice-Stats-1",
+                    "practice-CollegeAlgebra-1",
+                    "post-Stats",
+                    "post-CollegeAlgebra",
+                    "recall"
+                ]
+            },
+            {
+                "id": "branch-J-CS",
+                "type": "meta_lesson",
+                "name": "Study",
+                "order": "sequence",
+                "choose": "all",
+                "lessons": [
+                    "pre-CollegeAlgebra",
+                    "pre-Stats",
+                    "policy-J",
+                    "practice-CollegeAlgebra-J",
+                    "practice-Stats-J",
+                    "post-CollegeAlgebra",
+                    "post-Stats",
+                    "recall"
+                ]
+            },
+            {
+                "id": "branch-J-SC",
+                "type": "meta_lesson",
+                "name": "Study",
+                "order": "sequence",
+                "choose": "all",
+                "lessons": [
+                    "pre-Stats",
+                    "pre-CollegeAlgebra",
+                    "policy-J",
+                    "practice-Stats-J",
+                    "practice-CollegeAlgebra-J",
+                    "post-Stats",
+                    "post-CollegeAlgebra",
+                    "recall"
+                ]
+            }
+        ]
+    }
+]

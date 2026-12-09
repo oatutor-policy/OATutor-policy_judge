@@ -1,0 +1,17 @@
+{
+    "id": "a3f7e1frecall1a",
+    "stepAnswer": [
+        "Opening the AI tutor counts against my mastery"
+    ],
+    "problemType": "MultipleChoice",
+    "stepTitle": "PLACEHOLDER: Which rule applied to the AI tutor in this study?",
+    "stepBody": "",
+    "answerType": "string",
+    "variabilization": {},
+    "choices": [
+        "Opening the AI tutor counts against my mastery",
+        "Only getting the answer from the AI tutor counts against my mastery",
+        "Using the AI tutor never counts against my mastery",
+        "I don't remember"
+    ]
+}

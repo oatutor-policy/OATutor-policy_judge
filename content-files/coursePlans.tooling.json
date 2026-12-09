@@ -1,0 +1,202 @@
+[
+    {
+        "courseName": "CollegeAlgebra",
+        "language": "en",
+        "courseOER": "https://openstax.org/details/books/college-algebra-2e <OpenStax: College Algebra>",
+        "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
+        "lessons": [
+            {
+                "id": "2kE22M2T-o1jm-2cdk1BdTyq",
+                "name": "Lesson CollegeAlgebra_pretest",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "find_a_linear_equation_pre": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuFeedback": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false
+            },
+            {
+                "id": "4DLgFnew-w4Rl-BdvVFJBW9t",
+                "name": "Lesson CollegeAlgebra_practice",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "find_a_linear_equation_acq": 0.85
+                },
+                "fixedLength": true,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false
+            },
+            {
+                "id": "72QiMWk0-GBNI-LNqsCwRU9l",
+                "name": "Lesson CollegeAlgebra_posttest",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "find_a_linear_equation_post": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuFeedback": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false
+            },
+            {
+                "id": "1306fJxP-XtDN-dlt2XGByBD",
+                "name": "Lesson CollegeAlgebra_spare",
+                "topics": "",
+                "allowRecycle": true,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "find_a_linear_equation_spare": 0.85
+                }
+            }
+        ]
+    },
+    {
+        "courseName": "Stats",
+        "language": "en",
+        "courseOER": "https://openstax.org/details/books/introductory-statistics-2e <OpenStax: Introductory Statistics>",
+        "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
+        "lessons": [
+            {
+                "id": "2rqmAcAc-dPc7-FNuOjOOlRm",
+                "name": "Lesson Stats_pretest",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "probability_terminology_pre": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuFeedback": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false
+            },
+            {
+                "id": "5jY6JkhE-O2Lr-Sa7gHYgvD8",
+                "name": "Lesson Stats_practice",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "probability_terminology_acq": 0.85
+                },
+                "fixedLength": true,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false
+            },
+            {
+                "id": "1P5eQ1Xa-Y1FS-GlxTNBrP1E",
+                "name": "Lesson Stats_posttest",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "probability_terminology_post": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuFeedback": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false
+            },
+            {
+                "id": "0WFJxcbB-zTH7-ClaShF21VV",
+                "name": "Lesson Stats_spare",
+                "topics": "",
+                "allowRecycle": true,
+                "chat_display_mode": "Window",
+                "learningObjectives": {
+                    "probability_terminology_spare": 0.85
+                }
+            }
+        ]
+    },
+    {
+        "courseName": "Study",
+        "language": "en",
+        "courseOER": "OATutor policy study",
+        "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
+        "lessons": [
+            {
+                "id": "5aVQVTdN-QpXz-DtkHsIHW4j",
+                "name": "Lesson Policy_0",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_check_0": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true
+            },
+            {
+                "id": "7OJgVnQM-7Auu-6UElcYLb7z",
+                "name": "Lesson Policy_J",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_check_j": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true
+            },
+            {
+                "id": "1frWfM5t-nvXf-aY5FpJHW5R",
+                "name": "Lesson Policy_1",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_check_1": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true
+            },
+            {
+                "id": "0hYoDnAV-v1Ze-3v6L0n5J7Y",
+                "name": "Lesson Recall",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_recall": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": false
+            }
+        ]
+    }
+]
