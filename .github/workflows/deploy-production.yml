@@ -50,6 +50,12 @@ jobs:
       - name: Run CI install
         run: npm ci
 
+      # Study content must match the design (Q24): red = no deploy.
+      - name: Check study content
+        run: |
+          node scripts/buildStudyCoursePlans.js --check
+          node scripts/check-content.js
+
       - name: Create Firebase config from secret
         env:
           FIREBASE_CONFIG: ${{ secrets.STAGING_FIREBASE_CONFIG }}

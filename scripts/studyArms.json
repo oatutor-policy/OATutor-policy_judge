@@ -1,0 +1,46 @@
+{
+  "_comment": [
+    "Study structure for the policy study (experiment_engineering.org Q5).",
+    "Read by scripts/buildStudyCoursePlans.js and scripts/check-content.js.",
+    "Arm = chat_penalty_mode on the practice lessons; everything else is",
+    "identical across arms. The arm label appears ONLY in metaId / meta-lesson",
+    "ids, never in a name, displayName or topics (Q14).",
+    "Root children are ordered arm-major: index // 2 = arm, index % 2 = order."
+  ],
+  "source": "content-files/coursePlans.tooling.json",
+  "studyCourseName": "Study",
+  "rootMetaLessonId": "study",
+
+  "arms": {
+    "0": "OnOpen",
+    "J": "AnswerReveal",
+    "1": "Never"
+  },
+  "subjects": {
+    "CollegeAlgebra": "C",
+    "Stats": "S"
+  },
+  "orders": [
+    ["CollegeAlgebra", "Stats"],
+    ["Stats", "CollegeAlgebra"]
+  ],
+  "policyCourse": "Study",
+
+  "practice": {
+    "chat_prompt": "PROMPTv2b.txt",
+    "chat_model": "gpt-4o"
+  },
+  "masteryThreshold": 0.95,
+  "bkt": { "probMastery": 0.1, "probTransit": 0.1, "probSlip": 0.1, "probGuess": 0.1 },
+
+  "displayNames": {
+    "pretest": "Warm-up",
+    "policy": "Instructions",
+    "practice": "Practice",
+    "posttest": "Check",
+    "recall": "Last question"
+  },
+
+  "_completionCodeComment": "Course-level field read by Platform.js for the end screen. TEST- prefix = placeholder; replace with the real Prolific code before launch.",
+  "prolificCompletionCode": "TEST-POLICY"
+}

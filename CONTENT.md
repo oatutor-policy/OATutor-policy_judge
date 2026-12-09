@@ -12,7 +12,9 @@ Content is vendored in `src/content-sources/oatutor/`. It is not a submodule, so
 - **Generators.** `build_policy_workbooks.py` and `build_study_workbook.py` produced these workbooks from the OpenStax source sheets. Re-running them overwrites hand edits and clears the Lesson IDs. After the first real build, edit the sheets directly.
 - **KC suffix.** The skill name in `openstax KC` carries a suffix per lesson: `_pre` / `_acq` / `_post` / `_spare` (Q20). The analysis strips it.
 - **Problem IDs.** A problem's ID is `a` + sha1(tab name)[:6] + problem name (Tooling `create_dir.py:15`). The same problem name in pre and post therefore gets two IDs, and no renaming is needed.
-- **`_spare` tabs** become lessons in `coursePlans.json`. The study builder leaves them out of every branch.
+- **`_spare` tabs** become lessons in the Tooling's course plan. The study builder leaves them out of the study course, so no link reaches them.
+- **Branch.** Each of the 6 branches runs Pre A → Pre B → Policy → Practice A → Practice B → Post A → Post B → Recall, in the branch's subject order. Students link to `#/lessons/study`.
+- **OER src** must be set on every problem row, or the Tooling validator drops the problem and its lesson without an error in the run summary.
 - **`Recall`.** `isCorrect` is meaningless here. Score the recall answer as the chosen text against the logged arm (Q17).
 
 ## Steps
@@ -25,9 +27,10 @@ cd ~/OATutor-policy_judge
 # 2. Tooling, full rebuild (cleans its old output, so no leftovers from other projects)
 (cd ~/OATutor-Tooling/content_script && \
  ../.venv/bin/python final.py local "$HOME/OATutor-policy_judge/content-files/build/Problem Bank URL.xlsx" full)
-# 3. copy the output into the app (overwrites coursePlans.json)
+# 3. copy the output into the app (Tooling course plan -> content-files/coursePlans.tooling.json)
 scripts/pipe_content.sh
-# 4. rebuild the study course + meta-lessons, then check
+# 4. build the one study course + 6 branches (writes coursePlans.json, pins
+#    0.95 + BKT 0.1x4; config scripts/studyArms.json), then check
 node scripts/buildStudyCoursePlans.js
 node scripts/check-content.js
 # 5. commit

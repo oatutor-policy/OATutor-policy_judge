@@ -26,4 +26,5 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 | 12 | No lesson names shown; neutral transition screen; navigation hidden | — | pending | Q14 |
 | 13 | Completion screen with Prolific code | — | pending | Q8 |
 | 14 | Consent gate (placeholder text until the protocol is settled) | — | pending | Q7 |
+| 16 | Branch order: Pre A → Pre B → Policy → Practice A → Practice B → Post A → Post B → Recall (pre/post are one tab per subject, so not one mixed lesson as Q5 sketches); arm only in `metaId`; `_spare` unreachable | `scripts/buildStudyCoursePlans.js`, `scripts/studyArms.json` | pending | Q5, Q14 |
 | 15 | Outside-help logging (tab switches, paste length) — off until Pardos decides | `logOutsideHelp` (new) | pending | Q13 |

@@ -5,8 +5,8 @@
 #
 # Usage: scripts/pipe_content.sh            (then: node scripts/buildStudyCoursePlans.js
 #                                             and node scripts/check-content.js)
-# Overwrites coursePlans.json -> the study meta-lessons are gone until
-# buildStudyCoursePlans.js has run again.
+# Writes content-files/coursePlans.tooling.json; the app's coursePlans.json
+# and the BKT pins are only correct after buildStudyCoursePlans.js has run.
 set -euo pipefail
 
 APP="${APP:-$(cd "$(dirname "$0")/.." && pwd)}"
@@ -33,7 +33,9 @@ find "$CONTENT_POOL" -mindepth 1 -delete
 echo "Copying $SRC ..."
 cp -R "$SRC/." "$CONTENT_POOL/"
 
-cp "$TOOL/coursePlans.json" "$DEST/coursePlans.json"
+# Tooling course plan = INPUT of buildStudyCoursePlans.js, which writes
+# $DEST/coursePlans.json (the merged study course) from it.
+cp "$TOOL/coursePlans.json" "$APP/content-files/coursePlans.tooling.json"
 cp "$TOOL/skillModel.json" "$DEST/skillModel.json"
 # both BKT files from the same source (as upstream's pipe script)
 cp "$TOOL/bktParams.json" "$BKT_PARAMS/defaultBKTParams.json"
