@@ -1,5 +1,12 @@
 name: Production CI
 
+# Policy-study fork: adapted from upstream CAHLR/OATutor deploy-production.yml.
+# Deploys to GitHub Pages of oatutor-policy/OATutor-policy_judge (gh-pages branch).
+# Needs org/repo secret STAGING_FIREBASE_CONFIG (lab Firebase config, a JS object
+# literal). Missing secret = red build on purpose: ask the team for it.
+# REACT_APP_AI_AGENT_URL: taken from the secret if set, else from the tracked .env
+# (upstream's shared Lambda).
+
 on:
   push:
     branches: [ main ]
@@ -7,33 +14,30 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   buildAndDeploy:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # content is still the public CAHLR/OATutor-Content submodule (https)
+          submodules: recursive
 
-      - name: Add SSH private keys for submodule repositories
-        uses: webfactory/ssh-agent@v0.7.0
+      - uses: actions/setup-node@v4
         with:
-          ssh-private-key: |
-            ${{ secrets.OATUTOR_CONTENT_DEPLOY_KEY }}
-      - run: git submodule update --init --recursive
-
-      - name: Save original git author and git email
-        run: |
-          echo "git_email=$(git log --format='%ae' HEAD^!)" >> $GITHUB_ENV
-          echo "git_name=$(git log --format='%an' HEAD^!)" >> $GITHUB_ENV
-      - uses: actions/setup-node@v2.4.1
-
-      - name: Change homepage in package.json
-        run: sed -i 's/place-holder/OATutor-DevFeature-Fork/g' package.json
+          node-version: 20
 
       - name: Cache node modules
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         env:
             cache-name: cache-node-modules
         with:
@@ -46,44 +50,49 @@ jobs:
                 ${{ runner.os }}-
       - name: Run CI install
         run: npm ci
-        
+
       - name: Create Firebase config from secret
+        env:
+          FIREBASE_CONFIG: ${{ secrets.STAGING_FIREBASE_CONFIG }}
         run: |
-          cat > src/config/firebaseConfig.js << 'EOF'
-          import { initializeApp } from 'firebase/app';
-          import { getFirestore } from 'firebase/firestore';
-          
-          const firebaseConfig = ${{ secrets.STAGING_FIREBASE_CONFIG }};
-          
-          const app = initializeApp(firebaseConfig);
-          const db = getFirestore(app);
-          
-          export default db;
-          EOF
+          if [ -z "$FIREBASE_CONFIG" ]; then
+            echo "::error::Secret STAGING_FIREBASE_CONFIG is not set for this repo/org. Ask the team for the lab Firebase config (Q9/Q15)."
+            exit 1
+          fi
+          printf 'const config = %s;\nexport default config;\n' "$FIREBASE_CONFIG" > src/config/firebaseConfig.js
+
       - name: Run build
-        run: npm run build
         env:
           REACT_APP_FIREBASE_CONFIG: ${{ secrets.STAGING_FIREBASE_CONFIG }}
-          REACT_APP_AI_AGENT_URL: ${{ secrets.REACT_APP_AI_AGENT_URL }}
+          AI_AGENT_URL_SECRET: ${{ secrets.REACT_APP_AI_AGENT_URL }}
           REACT_APP_TTS_AWS_ENDPOINT: ${{ secrets.REACT_APP_TTS_AWS_ENDPOINT }}
           CI: false
           REACT_APP_BUILD_TYPE: "production"
+          REACT_APP_STUDY_ID: "policy_judge"
           REACT_APP_COMMIT_HASH: ${{ github.sha }}
-
-      - uses: actions/checkout@v2
-        with:
-          ref: 'gh-pages'
-          path: 'gh-build'
-
-      - name: Push
         run: |
+          # an empty env var would mask the .env value (dotenv never overrides), so only export when set
+          if [ -n "$AI_AGENT_URL_SECRET" ]; then export REACT_APP_AI_AGENT_URL="$AI_AGENT_URL_SECRET"; fi
+          npm run build
+
+      - name: Push to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$url" gh-pages > /dev/null; then
+            git clone --quiet --depth 1 --branch gh-pages "$url" gh-build
+          else
+            git init --quiet -b gh-pages gh-build
+            git -C gh-build remote add origin "$url"
+          fi
           cd gh-build
-          git rm -rf .
-          git clean -fxd
-          rsync -av ../build/ .
+          git rm -rqf --ignore-unmatch .
+          git clean -fxdq
+          rsync -a ../build/ .
           git add .
-          git config --local user.email "${{ env.git_email }}"
-          git config --local user.name "${{ env.git_name }}"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           git diff --cached --quiet --exit-code && echo "no changes to platform, exiting early" && exit 0
-          git commit -m "deploy commit: CAHLR/OATutor@$GITHUB_SHA"
-          git push
+          git commit -q -m "deploy commit: ${GITHUB_REPOSITORY}@${GITHUB_SHA}"
+          git push origin gh-pages
