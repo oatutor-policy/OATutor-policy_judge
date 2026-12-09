@@ -29,8 +29,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          # content is still the public CAHLR/OATutor-Content submodule (https)
-          submodules: recursive
+          # content is vendored in src/content-sources/oatutor (no submodule)
 
       - uses: actions/setup-node@v4
         with:
