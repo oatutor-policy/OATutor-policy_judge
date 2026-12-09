@@ -42,8 +42,11 @@ for (const id of fs.readdirSync(poolDir)) {
 expect(courses.length === 1,
   `expected exactly one course (the merged study course), found ${courses.length}`);
 const course = courses.find((c) => c.courseName === config.studyCourseName);
-if (!course) {
-  console.error(`FAIL: no course "${config.studyCourseName}" -- run buildStudyCoursePlans.js`);
+if (!course || !(course.metaLessons || []).length || courses.length !== 1) {
+  // raw Tooling output (3 courses, no meta-lessons): the other checks would
+  // only produce noise
+  console.error("FAIL: coursePlans.json is not the built study course " +
+    "-- run node scripts/buildStudyCoursePlans.js first");
   process.exit(1);
 }
 expect(typeof course.prolificCompletionCode === "string" && course.prolificCompletionCode,

@@ -61,14 +61,14 @@ function findCourse(courses, name) {
   return c;
 }
 
-function findLesson(course, suffix) {
-  const m = (course.lessons || []).filter(
-    (l) => typeof l.name === "string" && l.name.endsWith(suffix)
-  );
+// The Tooling names a lesson "Lesson <tab name>" (lesson.py).
+function findLesson(course, tab) {
+  const want = `Lesson ${tab}`;
+  const m = (course.lessons || []).filter((l) => l.name === want);
   if (m.length !== 1) {
     throw new Error(
-      `${course.courseName}: expected one lesson ending in "${suffix}", ` +
-      `found ${m.length} (did the Tooling validator reject the tab?)`
+      `${course.courseName}: expected one lesson "${want}", found ${m.length} ` +
+      `(did the Tooling validator reject the tab? see its Validator Check column)`
     );
   }
   return m[0];
@@ -106,20 +106,20 @@ function build(tooling) {
   const pre = {}, post = {};
   for (const s of subjects) {
     const c = findCourse(tooling, s);
-    pre[s] = add(variant(findLesson(c, "_pretest"), `pre-${s}`, dn.pretest));
-    post[s] = add(variant(findLesson(c, "_posttest"), `post-${s}`, dn.posttest));
+    pre[s] = add(variant(findLesson(c, `${s}_pretest`), `pre-${s}`, dn.pretest));
+    post[s] = add(variant(findLesson(c, `${s}_posttest`), `post-${s}`, dn.posttest));
   }
   const pc = findCourse(tooling, config.policyCourse);
-  const recall = add(variant(findLesson(pc, "_Recall"), "recall", dn.recall,
+  const recall = add(variant(findLesson(pc, "Recall"), "recall", dn.recall,
     { name: "Lesson Recall" }));
 
   // arm-specific lessons
   const policy = {}, practice = {};
   for (const a of arms) {
-    policy[a] = add(variant(findLesson(pc, `_Policy_${a}`), `policy-${a}`,
+    policy[a] = add(variant(findLesson(pc, `Policy_${a}`), `policy-${a}`,
       dn.policy, { name: "Lesson Policy" }));
     for (const s of subjects) {
-      const base = findLesson(findCourse(tooling, s), "_practice");
+      const base = findLesson(findCourse(tooling, s), `${s}_practice`);
       practice[`${s}-${a}`] = add(variant(base, `practice-${s}-${a}`,
         dn.practice, {
           chat_penalty_mode: config.arms[a],
