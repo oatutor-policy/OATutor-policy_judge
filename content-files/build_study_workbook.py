@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Build Study.xlsx: the subject-independent study tabs (grill Q2, Q17, Q22).
+"""Build Study.xlsx: the subject-independent study tabs (grill Q2, Q17, Q22;
+G2-Q1, G2-Q12, G2-Q13, G2-Q18).
 
 Tabs (one lesson each; the study build script in the app repo sorts them into
 the 6 branches):
-  Policy_0, Policy_J, Policy_1  policy statement + MC check, feedback ON
-                                (= retry until correct; all attempts logged)
-  Recall                        one MC after the posttest, feedback OFF
+  Policy_0, Policy_J, Policy_1  rule page before practice of subject A:
+                                mastery sentence + rule, one step with the
+                                single choice "I have read this rule" (G2-Q13)
+  Reminder_0, _J, _1            same page before practice of subject B,
+                                prefixed with a reminder line (G2-Q12)
+  Recall                        one MC at the very end, feedback OFF
                                 (any choice moves on; isCorrect is MEANINGLESS,
-                                score = chosen text vs. logged arm, Q17)
+                                score = chosen text vs. logged arm, Q17/G2-Q18)
 
 ALL TEXT IS PLACEHOLDER. Final wording lives in policy_wording.org and must
 say exactly what the code does (penalty = the step's first graded attempt
@@ -23,9 +27,9 @@ import sys
 
 import pandas as pd
 
-from build_policy_workbooks import COLUMNS, HINTS_OFF, OUT
+from build_policy_workbooks import COLUMNS, HINTS_OFF, OUT, stable_id
 
-# arm -> (short label used as MC option, PLACEHOLDER policy statement)
+# arm -> (short label used as Recall option, PLACEHOLDER policy statement)
 POLICIES = {
     "0": ("Opening the AI tutor counts against my mastery",
           "PLACEHOLDER: In the practice part you can use the AI tutor. If you open "
@@ -42,25 +46,32 @@ POLICIES = {
 }
 DONT_REMEMBER = "I don't remember"
 
-CHECK_Q = "PLACEHOLDER: Which rule applies to the AI tutor in the practice part?"
+# G2-Q1: shown at the top of every rule page.
+MASTERY = ("Try to reach mastery (a full bar). You may be asked to answer "
+           "additional items even after your bar is full.")
+REMINDER = "PLACEHOLDER: Reminder: the same rule applies in this practice part."
+READ = "I have read this rule"
+READ_Q = "PLACEHOLDER: Please confirm to continue."
 RECALL_Q = "PLACEHOLDER: Which rule applied to the AI tutor in this study?"
 
 BASE_META = ["showStuMastery: false", "doMasteryUpdate: false", "allowRecycle: false",
              "chat_display_mode: Off", *HINTS_OFF]
 META = {
     "policy": BASE_META + ["giveStuFeedback: true"],
+    "reminder": BASE_META + ["giveStuFeedback: true"],
     "recall": BASE_META + ["giveStuFeedback: false"],
 }
 
 OPTIONS = [POLICIES[a][0] for a in ("0", "J", "1")]
 
 
-def problem(name, title, body, kc, question, choices, answer, note):
+def problem(tab, name, title, body, kc, question, choices, answer, note):
     row = dict.fromkeys(COLUMNS, "")
     # OER src is required on the problem row: without it the Tooling validator
     # rejects the problem ("Problem OER src missing") and drops the lesson.
     # Same attribution OATutor uses for its own authored rows.
     p = dict(row, **{"Problem Name": name, "Row Type": "problem", "Title": title,
+                     "Problem ID": stable_id("Study", tab, name),
                      "Body Text": body, "openstax KC": kc, "Note": note,
                      "OER src": "https://OATutor.io <OATutor>",
                      "License": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>"})
@@ -70,26 +81,35 @@ def problem(name, title, body, kc, question, choices, answer, note):
     return [p, s]
 
 
-def sheet(rows, meta):
+def sheet(tab, rows, meta):
     # More flags than content rows: pad with blank rows that only carry Meta.
     # Local mode reads blanks as NaN; groupby("Problem Name") drops them
     # (process_sheet.py:465) while the Meta parser reads every row (:582).
     rows = rows + [dict.fromkeys(COLUMNS, "") for _ in range(len(meta) - len(rows))]
     df = pd.DataFrame(rows, columns=COLUMNS)
+    df.loc[0, "Lesson ID"] = stable_id("Study", tab)
     df["Meta"] = meta + [""] * (len(df) - len(meta))
     return df
 
 
 def build():
     tabs = {}
-    for arm, (label, statement) in POLICIES.items():
-        tabs[f"Policy_{arm}"] = sheet(
-            problem(f"policy{arm}", "The rule for this study", statement,
-                    f"policy_check_{arm}", CHECK_Q, OPTIONS, label,
-                    f"arm {arm}; placeholder wording"),
+    for arm, (_label, statement) in POLICIES.items():
+        tab = f"Policy_{arm}"
+        tabs[tab] = sheet(tab,
+            problem(tab, f"policy{arm}", "The rule for this study",
+                    f"{MASTERY} {statement}", f"policy_rule_{arm}", READ_Q,
+                    [READ], READ, f"arm {arm}; placeholder wording"),
             META["policy"])
-    tabs["Recall"] = sheet(
-        problem("recall1", "One last question", "", "policy_recall", RECALL_Q,
+        tab = f"Reminder_{arm}"
+        tabs[tab] = sheet(tab,
+            problem(tab, f"reminder{arm}", "The rule for this study",
+                    f"{REMINDER} {MASTERY} {statement}", f"policy_reminder_{arm}",
+                    READ_Q, [READ], READ, f"arm {arm}; placeholder wording"),
+            META["reminder"])
+    tab = "Recall"
+    tabs[tab] = sheet(tab,
+        problem(tab, "recall1", "One last question", "", "policy_recall", RECALL_Q,
                 OPTIONS + [DONT_REMEMBER], OPTIONS[0],
                 "isCorrect MEANINGLESS (answer only set so checks pass); "
                 "score chosen text vs. arm in the analysis"),

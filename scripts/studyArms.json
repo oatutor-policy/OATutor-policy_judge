@@ -36,6 +36,7 @@
   "displayNames": {
     "pretest": "Warm-up",
     "policy": "Instructions",
+    "reminder": "Instructions",
     "practice": "Practice",
     "posttest": "Check",
     "recall": "Last question"

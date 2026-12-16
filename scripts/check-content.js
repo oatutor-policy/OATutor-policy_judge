@@ -5,7 +5,11 @@
  * Reads the built src/content-sources/oatutor/ (after buildStudyCoursePlans.js)
  * and scripts/studyArms.json. Prints every failure, exits 1 if any.
  *
- * Usage: node scripts/check-content.js
+ * Usage: node scripts/check-content.js [--update-lock]
+ *   --update-lock  rewrite scripts/lessonIds.lock.json (metaId -> lesson id)
+ *                  instead of checking against it. Only after a DELIBERATE
+ *                  content change: a changed id orphans logged mastery and
+ *                  breaks links to the lesson (G2-Q19).
  */
 const fs = require("fs");
 const path = require("path");
@@ -62,14 +66,15 @@ for (const l of lessons) {
   expect(!lessons.some((o) => o.id === l.metaId), `metaId ${l.metaId} collides with a lesson id`);
 }
 
-// kind from metaId: pre-<S>, post-<S>, policy-<a>, practice-<S>-<a>, recall
+// kind from metaId: pre-<S>, post-<S>, policy-<a>, reminder-<a>,
+// practice-<S>-<a>, recall
 const kindOf = (m) => m.split("-")[0];
 const arms = Object.keys(config.arms);
 const subjects = Object.keys(config.subjects);
 
 // ---------- per-lesson flags (Q21, Q22, Q18) ----------
 const HINTS = ["giveStuHints", "giveHintOnIncorrect", "giveDynamicHint"];
-const NO_CHAT_KINDS = ["pre", "post", "policy", "recall"];
+const NO_CHAT_KINDS = ["pre", "post", "policy", "reminder", "recall"];
 for (const l of lessons) {
   const k = kindOf(l.metaId);
   const who = `${l.metaId}`;
@@ -92,8 +97,8 @@ for (const l of lessons) {
   if (k === "pre" || k === "post" || k === "recall") {
     expect(l.giveStuFeedback === false, `${who}: giveStuFeedback is not false`);
   }
-  if (k === "policy") {
-    expect(l.giveStuFeedback === true, `${who}: giveStuFeedback is not true (retry until correct)`);
+  if (k === "policy" || k === "reminder") {
+    expect(l.giveStuFeedback === true, `${who}: giveStuFeedback is not true`);
   }
   if (k === "practice") {
     const arm = l.metaId.split("-").pop();
@@ -114,7 +119,9 @@ const sameVisible = (group, label) => {
     expect(vals.size === 1, `${label}: ${f} differs across arms (${[...vals].join(" / ")})`);
   }
 };
-sameVisible(arms.map((a) => byMeta.get(`policy-${a}`)).filter(Boolean), "policy");
+for (const k of ["policy", "reminder"]) {
+  sameVisible(arms.map((a) => byMeta.get(`${k}-${a}`)).filter(Boolean), k);
+}
 for (const s of subjects) {
   const group = arms.map((a) => byMeta.get(`practice-${s}-${a}`)).filter(Boolean);
   sameVisible(group, `practice-${s}`);
@@ -172,11 +179,14 @@ if (!rootMeta) {
     if (!b) return fail(`branch ${bid} missing`);
     const arm = arms[Math.floor(i / config.orders.length)];
     const order = config.orders[i % config.orders.length];
+    // subjects blocked (G2-Q9); reminder before the second practice (G2-Q12)
     const want = [
-      ...order.map((s) => `pre-${s}`),
-      `policy-${arm}`,
-      ...order.map((s) => `practice-${s}-${arm}`),
-      ...order.map((s) => `post-${s}`),
+      ...order.flatMap((s, j) => [
+        `pre-${s}`,
+        j === 0 ? `policy-${arm}` : `reminder-${arm}`,
+        `practice-${s}-${arm}`,
+        `post-${s}`,
+      ]),
       "recall",
     ];
     expect(b.order === "sequence" && b.choose === "all", `${bid}: not sequence/all`);
@@ -184,6 +194,23 @@ if (!rootMeta) {
       `${bid} (index ${i}): ${JSON.stringify(b.lessons)} != ${JSON.stringify(want)}`);
     for (const m of b.lessons) expect(byMeta.has(m), `${bid}: references missing metaId ${m}`);
   });
+}
+
+// ---------- lesson ids stay fixed across rebuilds (G2-Q19) ----------
+const lockPath = path.join(__dirname, "lessonIds.lock.json");
+const ids = Object.fromEntries([...byMeta].map(([m, l]) => [m, l.id]).sort());
+if (process.argv.includes("--update-lock")) {
+  fs.writeFileSync(lockPath, JSON.stringify(ids, null, 2) + "\n", "utf8");
+  console.log(`wrote ${path.relative(root, lockPath)} (${Object.keys(ids).length} lessons)`);
+} else if (!fs.existsSync(lockPath)) {
+  fail("scripts/lessonIds.lock.json missing -- run with --update-lock once");
+} else {
+  const lock = JSON.parse(fs.readFileSync(lockPath, "utf8"));
+  for (const m of new Set([...Object.keys(lock), ...Object.keys(ids)])) {
+    expect(lock[m] === ids[m],
+      `lesson id of ${m} changed: lock ${lock[m]} -> built ${ids[m]} ` +
+      `(deliberate? rerun with --update-lock)`);
+  }
 }
 
 if (errors.length) {

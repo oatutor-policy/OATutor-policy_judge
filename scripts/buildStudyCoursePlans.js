@@ -3,7 +3,7 @@
  *
  * Port of OATutor-Prolific-Study scripts/buildStudyCoursePlans.js (c10a0b3f8c),
  * rewritten for the policy study (experiment_engineering.org Q5, Q14, Q18,
- * Q19b, Q22). Config: scripts/studyArms.json.
+ * Q19b, Q22; G2-Q9, G2-Q12, G2-Q13). Config: scripts/studyArms.json.
  *
  * Input:  content-files/coursePlans.tooling.json  (copied there by
  *         scripts/pipe_content.sh; never edited by hand)
@@ -19,18 +19,19 @@
  * the Tooling base lessons and every *_spare lesson are unreachable.
  *
  *   study (random, choose 1) -> 6 branches, arm-major: index // 2 = arm
- *     branch-<arm>-<order> (sequence, all):
- *       pre A, pre B, policy <arm>, practice A <arm>, practice B <arm>,
- *       post A, post B, recall
+ *     branch-<arm>-<order> (sequence, all), subjects blocked (G2-Q9):
+ *       pre A, policy <arm>, practice A <arm>, post A,
+ *       pre B, reminder <arm>, practice B <arm>, post B,
+ *       recall
  *
- * Pre/post are one tab per subject in the workbooks (not one mixed lesson as
- * sketched in Q5), so they run back to back in the branch's subject order.
+ * policy = rule page before the first practice; reminder = the same rule with
+ * a reminder line before the second (G2-Q12, G2-Q13).
  *
  * Pinned here (the Tooling writes other values or does not know the field):
  *   - learningObjectives -> masteryThreshold (Tooling writes 0.85, lesson.py)
  *   - BKT params of every study KC -> config.bkt (both BKT files)
  *   - practice: chat_penalty_mode per arm, chat_prompt + chat_model identical
- *   - policy lessons renamed to drop the arm from the name
+ *   - policy / reminder lessons renamed to drop the arm from the name
  *   - course-level prolificCompletionCode
  *
  * Idempotent: the output depends only on the input file and the config.
@@ -114,10 +115,12 @@ function build(tooling) {
     { name: "Lesson Recall" }));
 
   // arm-specific lessons
-  const policy = {}, practice = {};
+  const policy = {}, reminder = {}, practice = {};
   for (const a of arms) {
     policy[a] = add(variant(findLesson(pc, `Policy_${a}`), `policy-${a}`,
       dn.policy, { name: "Lesson Policy" }));
+    reminder[a] = add(variant(findLesson(pc, `Reminder_${a}`), `reminder-${a}`,
+      dn.reminder, { name: "Lesson Reminder" }));
     for (const s of subjects) {
       const base = findLesson(findCourse(tooling, s), `${s}_practice`);
       practice[`${s}-${a}`] = add(variant(base, `practice-${s}-${a}`,
@@ -141,10 +144,12 @@ function build(tooling) {
         order: "sequence",
         choose: "all",
         lessons: [
-          ...order.map((s) => pre[s]),
-          policy[a],
-          ...order.map((s) => practice[`${s}-${a}`]),
-          ...order.map((s) => post[s]),
+          ...order.flatMap((s, i) => [
+            pre[s],
+            i === 0 ? policy[a] : reminder[a],
+            practice[`${s}-${a}`],
+            post[s],
+          ]),
           recall,
         ],
       });
