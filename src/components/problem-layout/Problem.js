@@ -1464,7 +1464,10 @@ class Problem extends React.Component {
             : this.props.lesson?.chat_display_mode || 'Off';
         const isMobile = this.props.responsive?.isMobile ?? false;
         const debugCenteredLayout = Boolean(this.props.debugCenteredLayout);
-        const showHintPanel = !hideHintPanel && chatDisplayMode !== 'Avatar';
+        // giveStuHints: false hid the hints inside the steps (ProblemCard.js:70)
+        // but still rendered the empty hint panel / mobile hint button.
+        const hintsOff = hideHintPanel || !this.giveStuHints;
+        const showHintPanel = !hintsOff && chatDisplayMode !== 'Avatar';
         const showSideHintPanel =
             showHintPanel &&
             !isMobile &&
@@ -1510,7 +1513,7 @@ class Problem extends React.Component {
                     <Grid
                         item
                         xs={12}
-                        md={hideHintPanel || isMobile || debugCenteredLayout ? 12 : (drawerOpen ? 8 : 7)}
+                        md={hintsOff || isMobile || debugCenteredLayout ? 12 : (drawerOpen ? 8 : 7)}
                     >
                         <div className={classes.prompt} role={"banner"}>
                             <Card className={classes.titleCard}>
