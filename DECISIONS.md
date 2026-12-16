@@ -14,7 +14,7 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 |---|----------|--------------|--------|-------|
 | 1 | Three arms differ only in `chat_penalty_mode`: 0 = `OnOpen`, J = `AnswerReveal`, 1 = `Never` | `chat_penalty_mode` (upstream) | `5c014a0253` | Q3, Q5 |
 | 2 | 6 branches = arm × subject order, seeded from the Prolific PID (fallback `oats_user_id`); simple randomisation | meta-lesson `choose: 1` | pending | Q3, Q5 |
-| 3 | Hints off on every lesson; with `giveStuHints: false` the empty hint panel and mobile hint button are hidden too | `giveStuHints`, `giveHintOnIncorrect`, `giveDynamicHint` = false | panel fix `61ba53c891`; flags pending | Q11 |
+| 3 | Hints off on every lesson; with `giveStuHints: false` the empty hint panel and mobile hint button are hidden too | `giveStuHints`, `giveHintOnIncorrect`, `giveDynamicHint` = false | panel fix `61ba53c891` + `103fa58407` (column width unchanged, chat window covers the right side); flags pending | Q11 |
 | 4 | Mastery threshold 0.95, BKT 0.1/0.1/0.1/0.1 (upstream defaults, pinned) | study build script | `5c014a0253` | Q5, Q19b |
 | 5 | Tutor prompt `PROMPTv2b.txt` + model `gpt-4o`, identical across arms; used as is (the mastery value in the prompt judged negligible) | `chat_prompt`, `chat_model` | `5c014a0253` | Q18, G2-Q5 |
 | 6 | Pre/Post: no feedback, no mastery bar/update, chat off | Meta tags | pending | Q5, Q21 |
