@@ -14,7 +14,7 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 |---|----------|--------------|--------|-------|
 | 1 | Three arms differ only in `chat_penalty_mode`: 0 = `OnOpen`, J = `AnswerReveal`, 1 = `Never` | `chat_penalty_mode` (upstream) | `5c014a0253` | Q3, Q5 |
 | 2 | 6 branches = arm × subject order, seeded from the Prolific PID (fallback `oats_user_id`); simple randomisation | meta-lesson `choose: 1` | pending | Q3, Q5 |
-| 3 | Hints off on every lesson | `giveStuHints`, `giveHintOnIncorrect`, `giveDynamicHint` = false | pending | Q11 |
+| 3 | Hints off on every lesson; with `giveStuHints: false` the empty hint panel and mobile hint button are hidden too | `giveStuHints`, `giveHintOnIncorrect`, `giveDynamicHint` = false | panel fix `61ba53c891`; flags pending | Q11 |
 | 4 | Mastery threshold 0.95, BKT 0.1/0.1/0.1/0.1 (upstream defaults, pinned) | study build script | `5c014a0253` | Q5, Q19b |
 | 5 | Tutor prompt `PROMPTv2b.txt` + model `gpt-4o`, identical across arms; used as is (the mastery value in the prompt judged negligible) | `chat_prompt`, `chat_model` | `5c014a0253` | Q18, G2-Q5 |
 | 6 | Pre/Post: no feedback, no mastery bar/update, chat off | Meta tags | pending | Q5, Q21 |
@@ -22,15 +22,15 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 | 8 | Practice runs a fixed 5 items; the mastery bar still shows BKT | `fixedLength` (new) | pending | Q4 |
 | 9 | Judge runs on chatbot replies in all arms; counts only in J. Per step it stops once it returns "revealed" or once the first attempt is made (a reply finishing after the submit is not judged). No message to the participant about a detected leak | `shadowJudge` (new) | pending | Q6, G2-Q3 |
 | 10 | Next waits for pending verdicts; correctness shows at once, the first-attempt BKT update waits (~10 s timeout = no penalty, safety net only) | `waitForJudgeOnSubmit`, `judgeTimeoutMs` (new) | pending | Q6, G2-Q4 |
-| 11 | Rule page (text only, one "I have read this rule" step) before EACH practice; it opens with the mastery sentence. No check before practice. One recall MC at the end, the same in every arm; its `isCorrect` is meaningless, scored in the analysis (chosen rule vs. logged arm), never used for exclusion | Study.xlsx tabs | pending | Q2, Q22, G2-Q1, G2-Q13, G2-Q18 |
+| 11 | Rule page (text only, one "I have read this rule" step) before EACH practice; it opens with the mastery sentence. No check before practice. One recall MC at the end, the same in every arm; its `isCorrect` is meaningless, scored in the analysis (chosen rule vs. logged arm), never used for exclusion | Study.xlsx tabs | `8c10256014` (wording placeholder) | Q2, Q22, G2-Q1, G2-Q13, G2-Q18 |
 | 12 | No lesson names shown; neutral transition screen; navigation hidden | — | pending | Q14 |
 | 13 | Completion screen with Prolific code | — | pending | Q8 |
 | 14 | Consent gate (placeholder text until the protocol is settled) | — | pending | Q7 |
-| 16 | Branch order (as PromptHive): Pre A → Rule → Practice A → Post A → Pre B → Rule (reminder) → Practice B → Post B → Recall; subjects never mixed within a phase; arm only in `metaId`; `_spare` unreachable. Was Pre A → Pre B → Policy → Practice A → Practice B → Post A → Post B → Recall (`5c014a0253`) | `scripts/buildStudyCoursePlans.js`, `scripts/studyArms.json` | pending (rebuild) | Q5, Q14, G2-Q9 |
+| 16 | Branch order (as PromptHive): Pre A → Rule → Practice A → Post A → Pre B → Rule (reminder) → Practice B → Post B → Recall; subjects never mixed within a phase; arm only in `metaId`; `_spare` unreachable. Was Pre A → Pre B → Policy → Practice A → Practice B → Post A → Post B → Recall (`5c014a0253`) | `scripts/buildStudyCoursePlans.js`, `scripts/studyArms.json` | `8c10256014`, content `ad4f8a3812` | Q5, Q14, G2-Q9 |
 | 15 | Outside-help logging (tab switches, paste length): built, off until the consent text covers it | `logOutsideHelp` (new) | pending | Q13, G2-Q10 |
 | 17 | Retry until correct after a wrong first attempt (upstream); open question for colleagues (option: unlock Next after k wrong attempts) | upstream | — | G2-Q2 |
 | 18 | Practice order randomised (upstream heuristic, ties broken at random) | upstream | — | G2-Q7 |
-| 19 | Items: College Algebra 2.2 (paper's set); equation items get "Write your answer as an equation, e.g. y = …"; no extra accepted answers | `content-files/build_policy_workbooks.py` | pending | G2-Q15–Q17 |
-| 20 | Items: Stats 3.2, one KC "Mutually Exclusive Events", 3-5-3: pre/post Ind9, 13, 14; practice Ind10, 11, 12, 24 + Yes/No Ind16 (flagged in the analysis) | `content-files/build_policy_workbooks.py` | pending | G2-Q14 |
-| 21 | Fixed lesson IDs set by the build (Tooling keeps pre-filled IDs); CI fails if an ID differs from `lessonIds.lock` | build scripts, `scripts/check-content.js` | pending | G2-Q19 |
+| 19 | Items: College Algebra 2.2 (paper's set); equation items get "Write your answer as a full equation, including the equals sign." (neutral: an example `y = …` would give away the `x=1` item); no extra accepted answers | `content-files/build_policy_workbooks.py` | `9649dac6fe` | G2-Q15–Q17 |
+| 20 | Items: Stats 3.2, one KC "Mutually Exclusive Events", 3-5-3: pre/post Ind9, 13, 14; practice Ind10, 11, 12, 24 + Yes/No Ind16 (flagged in the analysis) | `content-files/build_policy_workbooks.py` | `9649dac6fe` | G2-Q14 |
+| 21 | Fixed lesson IDs set by the build (Tooling keeps pre-filled IDs); CI fails if an ID differs from `lessonIds.lock` | build scripts, `scripts/check-content.js`, `scripts/lessonIds.lock.json` | `9649dac6fe`, `8c10256014` | G2-Q19 |
 | 22 | Assignment check: 10k random PIDs uniform over 6 branches, deterministic, `oats_user_id` fallback; prints the 6 `TEST_` PIDs; runs in CI | `scripts/check-assignment.js` (new) | pending | G2-Q6 |
