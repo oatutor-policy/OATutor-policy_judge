@@ -6,7 +6,7 @@
         "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
         "lessons": [
             {
-                "id": "2kE22M2T-o1jm-2cdk1BdTyq",
+                "id": "5xSUkMIu-GsUP-AvR4sHJfzd",
                 "name": "Lesson CollegeAlgebra_pretest",
                 "topics": "",
                 "allowRecycle": false,
@@ -22,7 +22,7 @@
                 "giveDynamicHint": false
             },
             {
-                "id": "4DLgFnew-w4Rl-BdvVFJBW9t",
+                "id": "JSFO2BpY-4JfR-NlSjZTzlgl",
                 "name": "Lesson CollegeAlgebra_practice",
                 "topics": "",
                 "allowRecycle": false,
@@ -36,7 +36,7 @@
                 "giveDynamicHint": false
             },
             {
-                "id": "72QiMWk0-GBNI-LNqsCwRU9l",
+                "id": "4XwkPYNu-evSI-yOT4If6Ckn",
                 "name": "Lesson CollegeAlgebra_posttest",
                 "topics": "",
                 "allowRecycle": false,
@@ -52,7 +52,7 @@
                 "giveDynamicHint": false
             },
             {
-                "id": "1306fJxP-XtDN-dlt2XGByBD",
+                "id": "jkXbrPik-Oev7-sLyvEaaVfl",
                 "name": "Lesson CollegeAlgebra_spare",
                 "topics": "",
                 "allowRecycle": true,
@@ -70,13 +70,13 @@
         "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
         "lessons": [
             {
-                "id": "2rqmAcAc-dPc7-FNuOjOOlRm",
+                "id": "7LiFkRZw-Rx1l-sv9PtbRozB",
                 "name": "Lesson Stats_pretest",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "probability_terminology_pre": 0.85
+                    "mutually_exclusive_events_pre": 0.85
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -86,13 +86,13 @@
                 "giveDynamicHint": false
             },
             {
-                "id": "5jY6JkhE-O2Lr-Sa7gHYgvD8",
+                "id": "sYo2u1DT-fte0-RhFbXhswQy",
                 "name": "Lesson Stats_practice",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Window",
                 "learningObjectives": {
-                    "probability_terminology_acq": 0.85
+                    "mutually_exclusive_events_acq": 0.85
                 },
                 "fixedLength": true,
                 "giveStuHints": false,
@@ -100,13 +100,13 @@
                 "giveDynamicHint": false
             },
             {
-                "id": "1P5eQ1Xa-Y1FS-GlxTNBrP1E",
+                "id": "vsJeUlzO-uJV6-X5uugQLEjc",
                 "name": "Lesson Stats_posttest",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "probability_terminology_post": 0.85
+                    "mutually_exclusive_events_post": 0.85
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -116,13 +116,13 @@
                 "giveDynamicHint": false
             },
             {
-                "id": "0WFJxcbB-zTH7-ClaShF21VV",
+                "id": "X7r9YQaZ-FqbN-0WqWDmU74s",
                 "name": "Lesson Stats_spare",
                 "topics": "",
                 "allowRecycle": true,
                 "chat_display_mode": "Window",
                 "learningObjectives": {
-                    "probability_terminology_spare": 0.85
+                    "mutually_exclusive_events_spare": 0.85
                 }
             }
         ]
@@ -134,13 +134,13 @@
         "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
         "lessons": [
             {
-                "id": "5aVQVTdN-QpXz-DtkHsIHW4j",
+                "id": "LfrgUZYg-23iv-b9ThKY7xSt",
                 "name": "Lesson Policy_0",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "policy_check_0": 0.85
+                    "policy_rule_0": 0.85
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -150,13 +150,29 @@
                 "giveStuFeedback": true
             },
             {
-                "id": "7OJgVnQM-7Auu-6UElcYLb7z",
+                "id": "sk1c4x7Y-valr-0V56ml2gpw",
+                "name": "Lesson Reminder_0",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_reminder_0": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true
+            },
+            {
+                "id": "1v89hTmZ-w8IK-OPP6k6mxtW",
                 "name": "Lesson Policy_J",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "policy_check_j": 0.85
+                    "policy_rule_j": 0.85
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -166,13 +182,29 @@
                 "giveStuFeedback": true
             },
             {
-                "id": "1frWfM5t-nvXf-aY5FpJHW5R",
+                "id": "7NUFGaUC-kW4n-aGPGDq2oEz",
+                "name": "Lesson Reminder_J",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_reminder_j": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true
+            },
+            {
+                "id": "tKX2EUZO-f2DB-kPdHevwHbp",
                 "name": "Lesson Policy_1",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "policy_check_1": 0.85
+                    "policy_rule_1": 0.85
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -182,7 +214,23 @@
                 "giveStuFeedback": true
             },
             {
-                "id": "0hYoDnAV-v1Ze-3v6L0n5J7Y",
+                "id": "sYT91Rrt-YXrt-oYn1WD1dn9",
+                "name": "Lesson Reminder_1",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_reminder_1": 0.85
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true
+            },
+            {
+                "id": "AXZgzM8b-xOLd-0UociA8fzi",
                 "name": "Lesson Recall",
                 "topics": "",
                 "allowRecycle": false,

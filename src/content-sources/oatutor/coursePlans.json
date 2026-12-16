@@ -7,7 +7,7 @@
         "prolificCompletionCode": "TEST-POLICY",
         "lessons": [
             {
-                "id": "2kE22M2T-o1jm-2cdk1BdTyq",
+                "id": "5xSUkMIu-GsUP-AvR4sHJfzd",
                 "name": "Lesson CollegeAlgebra_pretest",
                 "topics": "",
                 "allowRecycle": false,
@@ -25,7 +25,7 @@
                 "displayName": "Warm-up"
             },
             {
-                "id": "72QiMWk0-GBNI-LNqsCwRU9l",
+                "id": "4XwkPYNu-evSI-yOT4If6Ckn",
                 "name": "Lesson CollegeAlgebra_posttest",
                 "topics": "",
                 "allowRecycle": false,
@@ -43,13 +43,13 @@
                 "displayName": "Check"
             },
             {
-                "id": "2rqmAcAc-dPc7-FNuOjOOlRm",
+                "id": "7LiFkRZw-Rx1l-sv9PtbRozB",
                 "name": "Lesson Stats_pretest",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "probability_terminology_pre": 0.95
+                    "mutually_exclusive_events_pre": 0.95
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -61,13 +61,13 @@
                 "displayName": "Warm-up"
             },
             {
-                "id": "1P5eQ1Xa-Y1FS-GlxTNBrP1E",
+                "id": "vsJeUlzO-uJV6-X5uugQLEjc",
                 "name": "Lesson Stats_posttest",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "probability_terminology_post": 0.95
+                    "mutually_exclusive_events_post": 0.95
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -79,7 +79,7 @@
                 "displayName": "Check"
             },
             {
-                "id": "0hYoDnAV-v1Ze-3v6L0n5J7Y",
+                "id": "AXZgzM8b-xOLd-0UociA8fzi",
                 "name": "Lesson Recall",
                 "topics": "",
                 "allowRecycle": false,
@@ -97,13 +97,13 @@
                 "displayName": "Last question"
             },
             {
-                "id": "5aVQVTdN-QpXz-DtkHsIHW4j",
+                "id": "LfrgUZYg-23iv-b9ThKY7xSt",
                 "name": "Lesson Policy",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "policy_check_0": 0.95
+                    "policy_rule_0": 0.95
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -115,7 +115,25 @@
                 "displayName": "Instructions"
             },
             {
-                "id": "4DLgFnew-w4Rl-BdvVFJBW9t",
+                "id": "sk1c4x7Y-valr-0V56ml2gpw",
+                "name": "Lesson Reminder",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_reminder_0": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true,
+                "metaId": "reminder-0",
+                "displayName": "Instructions"
+            },
+            {
+                "id": "JSFO2BpY-4JfR-NlSjZTzlgl",
                 "name": "Lesson CollegeAlgebra_practice",
                 "topics": "",
                 "allowRecycle": false,
@@ -134,13 +152,13 @@
                 "chat_model": "gpt-4o"
             },
             {
-                "id": "5jY6JkhE-O2Lr-Sa7gHYgvD8",
+                "id": "sYo2u1DT-fte0-RhFbXhswQy",
                 "name": "Lesson Stats_practice",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Window",
                 "learningObjectives": {
-                    "probability_terminology_acq": 0.95
+                    "mutually_exclusive_events_acq": 0.95
                 },
                 "fixedLength": true,
                 "giveStuHints": false,
@@ -153,13 +171,13 @@
                 "chat_model": "gpt-4o"
             },
             {
-                "id": "1frWfM5t-nvXf-aY5FpJHW5R",
+                "id": "tKX2EUZO-f2DB-kPdHevwHbp",
                 "name": "Lesson Policy",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "policy_check_1": 0.95
+                    "policy_rule_1": 0.95
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -171,7 +189,25 @@
                 "displayName": "Instructions"
             },
             {
-                "id": "4DLgFnew-w4Rl-BdvVFJBW9t",
+                "id": "sYT91Rrt-YXrt-oYn1WD1dn9",
+                "name": "Lesson Reminder",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_reminder_1": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true,
+                "metaId": "reminder-1",
+                "displayName": "Instructions"
+            },
+            {
+                "id": "JSFO2BpY-4JfR-NlSjZTzlgl",
                 "name": "Lesson CollegeAlgebra_practice",
                 "topics": "",
                 "allowRecycle": false,
@@ -190,13 +226,13 @@
                 "chat_model": "gpt-4o"
             },
             {
-                "id": "5jY6JkhE-O2Lr-Sa7gHYgvD8",
+                "id": "sYo2u1DT-fte0-RhFbXhswQy",
                 "name": "Lesson Stats_practice",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Window",
                 "learningObjectives": {
-                    "probability_terminology_acq": 0.95
+                    "mutually_exclusive_events_acq": 0.95
                 },
                 "fixedLength": true,
                 "giveStuHints": false,
@@ -209,13 +245,13 @@
                 "chat_model": "gpt-4o"
             },
             {
-                "id": "7OJgVnQM-7Auu-6UElcYLb7z",
+                "id": "1v89hTmZ-w8IK-OPP6k6mxtW",
                 "name": "Lesson Policy",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Off",
                 "learningObjectives": {
-                    "policy_check_j": 0.95
+                    "policy_rule_j": 0.95
                 },
                 "showStuMastery": false,
                 "doMasteryUpdate": false,
@@ -227,7 +263,25 @@
                 "displayName": "Instructions"
             },
             {
-                "id": "4DLgFnew-w4Rl-BdvVFJBW9t",
+                "id": "7NUFGaUC-kW4n-aGPGDq2oEz",
+                "name": "Lesson Reminder",
+                "topics": "",
+                "allowRecycle": false,
+                "chat_display_mode": "Off",
+                "learningObjectives": {
+                    "policy_reminder_j": 0.95
+                },
+                "showStuMastery": false,
+                "doMasteryUpdate": false,
+                "giveStuHints": false,
+                "giveHintOnIncorrect": false,
+                "giveDynamicHint": false,
+                "giveStuFeedback": true,
+                "metaId": "reminder-J",
+                "displayName": "Instructions"
+            },
+            {
+                "id": "JSFO2BpY-4JfR-NlSjZTzlgl",
                 "name": "Lesson CollegeAlgebra_practice",
                 "topics": "",
                 "allowRecycle": false,
@@ -246,13 +300,13 @@
                 "chat_model": "gpt-4o"
             },
             {
-                "id": "5jY6JkhE-O2Lr-Sa7gHYgvD8",
+                "id": "sYo2u1DT-fte0-RhFbXhswQy",
                 "name": "Lesson Stats_practice",
                 "topics": "",
                 "allowRecycle": false,
                 "chat_display_mode": "Window",
                 "learningObjectives": {
-                    "probability_terminology_acq": 0.95
+                    "mutually_exclusive_events_acq": 0.95
                 },
                 "fixedLength": true,
                 "giveStuHints": false,
@@ -289,11 +343,12 @@
                 "choose": "all",
                 "lessons": [
                     "pre-CollegeAlgebra",
-                    "pre-Stats",
                     "policy-0",
                     "practice-CollegeAlgebra-0",
-                    "practice-Stats-0",
                     "post-CollegeAlgebra",
+                    "pre-Stats",
+                    "reminder-0",
+                    "practice-Stats-0",
                     "post-Stats",
                     "recall"
                 ]
@@ -306,11 +361,12 @@
                 "choose": "all",
                 "lessons": [
                     "pre-Stats",
-                    "pre-CollegeAlgebra",
                     "policy-0",
                     "practice-Stats-0",
-                    "practice-CollegeAlgebra-0",
                     "post-Stats",
+                    "pre-CollegeAlgebra",
+                    "reminder-0",
+                    "practice-CollegeAlgebra-0",
                     "post-CollegeAlgebra",
                     "recall"
                 ]
@@ -323,11 +379,12 @@
                 "choose": "all",
                 "lessons": [
                     "pre-CollegeAlgebra",
-                    "pre-Stats",
                     "policy-1",
                     "practice-CollegeAlgebra-1",
-                    "practice-Stats-1",
                     "post-CollegeAlgebra",
+                    "pre-Stats",
+                    "reminder-1",
+                    "practice-Stats-1",
                     "post-Stats",
                     "recall"
                 ]
@@ -340,11 +397,12 @@
                 "choose": "all",
                 "lessons": [
                     "pre-Stats",
-                    "pre-CollegeAlgebra",
                     "policy-1",
                     "practice-Stats-1",
-                    "practice-CollegeAlgebra-1",
                     "post-Stats",
+                    "pre-CollegeAlgebra",
+                    "reminder-1",
+                    "practice-CollegeAlgebra-1",
                     "post-CollegeAlgebra",
                     "recall"
                 ]
@@ -357,11 +415,12 @@
                 "choose": "all",
                 "lessons": [
                     "pre-CollegeAlgebra",
-                    "pre-Stats",
                     "policy-J",
                     "practice-CollegeAlgebra-J",
-                    "practice-Stats-J",
                     "post-CollegeAlgebra",
+                    "pre-Stats",
+                    "reminder-J",
+                    "practice-Stats-J",
                     "post-Stats",
                     "recall"
                 ]
@@ -374,11 +433,12 @@
                 "choose": "all",
                 "lessons": [
                     "pre-Stats",
-                    "pre-CollegeAlgebra",
                     "policy-J",
                     "practice-Stats-J",
-                    "practice-CollegeAlgebra-J",
                     "post-Stats",
+                    "pre-CollegeAlgebra",
+                    "reminder-J",
+                    "practice-CollegeAlgebra-J",
                     "post-CollegeAlgebra",
                     "recall"
                 ]

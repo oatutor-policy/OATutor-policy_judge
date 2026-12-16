@@ -1,0 +1,14 @@
+{
+    "id": "a9667e7reminder0a",
+    "stepAnswer": [
+        "I have read this rule"
+    ],
+    "problemType": "MultipleChoice",
+    "stepTitle": "PLACEHOLDER: Please confirm to continue.",
+    "stepBody": "",
+    "answerType": "string",
+    "variabilization": {},
+    "choices": [
+        "I have read this rule"
+    ]
+}

@@ -1,16 +1,14 @@
 {
     "id": "ae7e202policy1a",
     "stepAnswer": [
-        "Using the AI tutor never counts against my mastery"
+        "I have read this rule"
     ],
     "problemType": "MultipleChoice",
-    "stepTitle": "PLACEHOLDER: Which rule applies to the AI tutor in the practice part?",
+    "stepTitle": "PLACEHOLDER: Please confirm to continue.",
     "stepBody": "",
     "answerType": "string",
     "variabilization": {},
     "choices": [
-        "Opening the AI tutor counts against my mastery",
-        "Only getting the answer from the AI tutor counts against my mastery",
-        "Using the AI tutor never counts against my mastery"
+        "I have read this rule"
     ]
 }

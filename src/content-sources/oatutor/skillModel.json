@@ -41,71 +41,59 @@
     "ab3d260LinEqua23a": [
         "find_a_linear_equation_spare"
     ],
-    "a1a9313terminology15a": [
-        "probability_terminology_pre"
+    "a1a9313Ind13a": [
+        "mutually_exclusive_events_pre"
     ],
-    "a1a9313terminology5a": [
-        "probability_terminology_pre"
+    "a1a9313Ind14a": [
+        "mutually_exclusive_events_pre"
     ],
-    "a1a9313terminology9a": [
-        "probability_terminology_pre"
+    "a1a9313Ind9a": [
+        "mutually_exclusive_events_pre"
     ],
-    "ae70554terminology10a": [
-        "probability_terminology_acq"
+    "ae70554Ind10a": [
+        "mutually_exclusive_events_acq"
     ],
-    "ae70554terminology11a": [
-        "probability_terminology_acq"
+    "ae70554Ind11a": [
+        "mutually_exclusive_events_acq"
     ],
-    "ae70554terminology16a": [
-        "probability_terminology_acq"
+    "ae70554Ind12a": [
+        "mutually_exclusive_events_acq"
     ],
-    "ae70554terminology17a": [
-        "probability_terminology_acq"
+    "ae70554Ind16a": [
+        "mutually_exclusive_events_acq"
     ],
-    "ae70554terminology6a": [
-        "probability_terminology_acq"
+    "ae70554Ind24a": [
+        "mutually_exclusive_events_acq"
     ],
-    "a45fb1cterminology15a": [
-        "probability_terminology_post"
+    "a45fb1cInd13a": [
+        "mutually_exclusive_events_post"
     ],
-    "a45fb1cterminology5a": [
-        "probability_terminology_post"
+    "a45fb1cInd14a": [
+        "mutually_exclusive_events_post"
     ],
-    "a45fb1cterminology9a": [
-        "probability_terminology_post"
+    "a45fb1cInd9a": [
+        "mutually_exclusive_events_post"
     ],
-    "ab8762dterminology12a": [
-        "probability_terminology_spare"
-    ],
-    "ab8762dterminology13a": [
-        "probability_terminology_spare"
-    ],
-    "ab8762dterminology14a": [
-        "probability_terminology_spare"
-    ],
-    "ab8762dterminology18a": [
-        "probability_terminology_spare"
-    ],
-    "ab8762dterminology19a": [
-        "probability_terminology_spare"
-    ],
-    "ab8762dterminology20a": [
-        "probability_terminology_spare"
-    ],
-    "ab8762dterminology7a": [
-        "probability_terminology_spare"
-    ],
-    "ab8762dterminology8a": [
-        "probability_terminology_spare"
+    "ab8762dInd15a": [
+        "mutually_exclusive_events_spare"
     ],
     "a7136cbpolicy0a": [
-        "policy_check_0"
+        "policy_rule_0"
+    ],
+    "a9667e7reminder0a": [
+        "policy_reminder_0"
     ],
     "a546503policyJa": [
-        "policy_check_j"
+        "policy_rule_j"
+    ],
+    "adef448reminderJa": [
+        "policy_reminder_j"
     ],
     "ae7e202policy1a": [
-        "policy_check_1"
+        "policy_rule_1"
+    ],
+    "aed92d3reminder1a": [
+        "policy_reminder_1"
     ],
     "a3f7e1frecall1a": [
         "policy_recall"

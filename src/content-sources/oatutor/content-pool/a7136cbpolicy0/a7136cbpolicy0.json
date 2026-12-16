@@ -1,11 +1,11 @@
 {
     "id": "a7136cbpolicy0",
     "title": "The rule for this study",
-    "body": "PLACEHOLDER: In the practice part you can use the AI tutor. If you open the AI tutor on a question before your first answer, that first answer counts as wrong for your mastery bar.",
+    "body": "Try to reach mastery (a full bar). You may be asked to answer additional items even after your bar is full. PLACEHOLDER: In the practice part you can use the AI tutor. If you open the AI tutor on a question before your first answer, that first answer counts as wrong for your mastery bar.",
     "variabilization": {},
     "oer": "https://OATutor.io <OATutor>",
     "license": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
     "lesson": "Policy_0",
-    "lessonId": "5aVQVTdN-QpXz-DtkHsIHW4j",
+    "lessonId": "LfrgUZYg-23iv-b9ThKY7xSt",
     "courseName": "Study"
 }
