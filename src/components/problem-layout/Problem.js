@@ -1513,7 +1513,9 @@ class Problem extends React.Component {
                     <Grid
                         item
                         xs={12}
-                        md={hintsOff || isMobile || debugCenteredLayout ? 12 : (drawerOpen ? 8 : 7)}
+                        // Width ignores hintsOff: the floating chat window covers the
+                        // right-hand column, so the problems must stay out of it.
+                        md={hideHintPanel || isMobile || debugCenteredLayout ? 12 : (drawerOpen ? 8 : 7)}
                     >
                         <div className={classes.prompt} role={"banner"}>
                             <Card className={classes.titleCard}>
