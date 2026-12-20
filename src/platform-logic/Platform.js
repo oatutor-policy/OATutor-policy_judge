@@ -568,6 +568,10 @@ class Platform extends React.Component {
     this.currentMetaLessonIndex = 0;
 
     if (this.completedMetaLessonLessons.size > 0) {
+      // Upstream left the index at 0 when every sub-lesson was done, so a
+      // reload of the end screen restarted the first one. Start past the end
+      // instead: no open sub-lesson -> the graduated screen below.
+      this.currentMetaLessonIndex = this.metaLessonLessons.length;
       for (let i = 0; i < this.metaLessonLessons.length; i++) {
         if (!this.completedMetaLessonLessons.has(this.metaLessonLessons[i])) {
           this.currentMetaLessonIndex = i;
