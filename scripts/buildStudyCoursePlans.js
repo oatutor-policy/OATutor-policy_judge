@@ -128,6 +128,7 @@ function build(tooling) {
           chat_penalty_mode: config.arms[a],
           chat_prompt: config.practice.chat_prompt,
           chat_model: config.practice.chat_model,
+          shadowJudge: config.practice.shadowJudge, // DECISIONS #9
         }));
     }
   }

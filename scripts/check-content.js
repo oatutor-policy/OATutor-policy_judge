@@ -93,6 +93,7 @@ for (const l of lessons) {
     expect(l.doMasteryUpdate === false, `${who}: doMasteryUpdate is not false`);
     expect(!("chat_penalty_mode" in l), `${who}: carries chat_penalty_mode`);
     expect(!l.fixedLength, `${who}: fixedLength set outside practice`);
+    expect(!l.shadowJudge, `${who}: shadowJudge set outside practice`);
   }
   if (k === "pre" || k === "post" || k === "recall") {
     expect(l.giveStuFeedback === false, `${who}: giveStuFeedback is not false`);
@@ -108,6 +109,7 @@ for (const l of lessons) {
       `${who}: chat_penalty_mode ${l.chat_penalty_mode}, expected ${config.arms[arm]}`);
     expect(l.chat_prompt === config.practice.chat_prompt, `${who}: chat_prompt ${l.chat_prompt}`);
     expect(l.chat_model === config.practice.chat_model, `${who}: chat_model ${l.chat_model}`);
+    expect(l.shadowJudge === true, `${who}: shadowJudge is not true`);
   }
 }
 

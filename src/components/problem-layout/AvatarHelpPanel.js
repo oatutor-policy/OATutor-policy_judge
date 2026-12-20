@@ -55,6 +55,7 @@ class AvatarHelpPanel extends React.Component {
             drawerOpen,
             mathKeyboardOpen,
             applyHelpPenalty,
+            judgeTracker,
             chatPenaltyMode,
             avatarHint,
             avatarHintPayload,
@@ -130,6 +131,7 @@ class AvatarHelpPanel extends React.Component {
                     drawerOpen={drawerOpen}
                     mathKeyboardOpen={mathKeyboardOpen}
                     applyHelpPenalty={applyHelpPenalty}
+                    judgeTracker={judgeTracker}
                     chatPenaltyMode={chatPenaltyMode}
                     afterMessagesContent={hintCard}
                     beforeInputContent={hintButton}

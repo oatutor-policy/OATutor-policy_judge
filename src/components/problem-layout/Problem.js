@@ -62,6 +62,11 @@ import {
     getHintPenaltyMode,
     getHelpPenaltyBadgeText,
 } from '../../util/helpPenaltyMode.js';
+import {
+    ShadowJudgeTracker,
+    judgeTimeoutMs,
+    verdictCounts,
+} from '../../util/shadowJudge.js';
 
 class Problem extends React.Component {
     static defaultProps = {
@@ -104,6 +109,12 @@ class Problem extends React.Component {
             : "";
         this.hintPenaltyMode = getHintPenaltyMode(this.props.lesson);
         this.chatPenaltyMode = getChatPenaltyMode(this.props.lesson);
+        // Shadow judge (DECISIONS #9): only used when lesson.shadowJudge.
+        this.judgeTracker = new ShadowJudgeTracker({
+            timeoutMs: judgeTimeoutMs(this.props.lesson),
+            counts: () => verdictCounts(this.props.lesson),
+            onVerdict: this.handleJudgeVerdict,
+        });
 
         this.state = {
             // metaCollapsed: false,
@@ -678,6 +689,21 @@ class Problem extends React.Component {
         }));
     };
 
+    /**
+     * One shadow-judge verdict (DECISIONS #9). Logged in every arm; in
+     * AnswerReveal a "revealed" verdict sets the help penalty as upstream.
+     */
+    handleJudgeVerdict = (record) => {
+        if (record.penaltyApplied) {
+            this.applyHelpPenalty(record.stepIndex);
+        }
+        this.context?.firebase?.logJudgeVerdict?.({
+            ...record,
+            problemID: record.problemId || this.props.problem?.id || null,
+            shadowJudge: true,
+        });
+    };
+
     answerMade = (cardIndex, kcArray, isCorrect, attemptedAnswer, questionText) => {
         const { stepStates, firstAttempts, attemptHistory, helpPenaltyPendingByStep } =
             this.state;
@@ -712,6 +738,8 @@ class Problem extends React.Component {
         const bktIsCorrect = helpPending ? false : isCorrect;
 
         if (stepStates[cardIndex] == null) {
+            // Stop rule (G2-Q3): no judge calls for this step from now on.
+            this.judgeTracker.markFirstAttempt(cardIndex);
             if (kcArray == null) {
                 kcArray = [];
             }
@@ -878,6 +906,7 @@ class Problem extends React.Component {
 
         await this.props.problemComplete(this.context);
 
+        this.judgeTracker.reset();
         this.setState({
             stepStates: {},
             firstAttempts: {},
@@ -1843,6 +1872,7 @@ class Problem extends React.Component {
                                 onNextHint={this.handleAvatarHintNext}
                                 onHideHint={this.handleAvatarHintHide}
                                 applyHelpPenalty={this.applyHelpPenalty}
+                                judgeTracker={this.judgeTracker}
                                 hintPenaltyMode={this.hintPenaltyMode}
                                 chatPenaltyMode={this.chatPenaltyMode}
                             />
@@ -1881,6 +1911,7 @@ class Problem extends React.Component {
                                 onNextHint={this.handleAvatarHintNext}
                                 onHideHint={this.handleAvatarHintHide}
                                 applyHelpPenalty={this.applyHelpPenalty}
+                                judgeTracker={this.judgeTracker}
                                 hintPenaltyMode={this.hintPenaltyMode}
                                 chatPenaltyMode={this.chatPenaltyMode}
                             />
@@ -2028,6 +2059,7 @@ class Problem extends React.Component {
                         onPromoLayoutChange={this._scheduleDesktopFabPromoOverlapCheck}
                         onPromoEligibilityChange={this.handleAgentPromoEligibilityChange}
                         applyHelpPenalty={this.applyHelpPenalty}
+                        judgeTracker={this.judgeTracker}
                         chatPenaltyMode={this.chatPenaltyMode}
                         condition="window"
                     />

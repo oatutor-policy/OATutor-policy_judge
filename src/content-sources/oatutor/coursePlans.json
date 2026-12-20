@@ -149,7 +149,8 @@
                 "displayName": "Practice",
                 "chat_penalty_mode": "OnOpen",
                 "chat_prompt": "PROMPTv2b.txt",
-                "chat_model": "gpt-4o"
+                "chat_model": "gpt-4o",
+                "shadowJudge": true
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -168,7 +169,8 @@
                 "displayName": "Practice",
                 "chat_penalty_mode": "OnOpen",
                 "chat_prompt": "PROMPTv2b.txt",
-                "chat_model": "gpt-4o"
+                "chat_model": "gpt-4o",
+                "shadowJudge": true
             },
             {
                 "id": "tKX2EUZO-f2DB-kPdHevwHbp",
@@ -223,7 +225,8 @@
                 "displayName": "Practice",
                 "chat_penalty_mode": "Never",
                 "chat_prompt": "PROMPTv2b.txt",
-                "chat_model": "gpt-4o"
+                "chat_model": "gpt-4o",
+                "shadowJudge": true
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -242,7 +245,8 @@
                 "displayName": "Practice",
                 "chat_penalty_mode": "Never",
                 "chat_prompt": "PROMPTv2b.txt",
-                "chat_model": "gpt-4o"
+                "chat_model": "gpt-4o",
+                "shadowJudge": true
             },
             {
                 "id": "1v89hTmZ-w8IK-OPP6k6mxtW",
@@ -297,7 +301,8 @@
                 "displayName": "Practice",
                 "chat_penalty_mode": "AnswerReveal",
                 "chat_prompt": "PROMPTv2b.txt",
-                "chat_model": "gpt-4o"
+                "chat_model": "gpt-4o",
+                "shadowJudge": true
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -316,7 +321,8 @@
                 "displayName": "Practice",
                 "chat_penalty_mode": "AnswerReveal",
                 "chat_prompt": "PROMPTv2b.txt",
-                "chat_model": "gpt-4o"
+                "chat_model": "gpt-4o",
+                "shadowJudge": true
             }
         ],
         "metaLessons": [

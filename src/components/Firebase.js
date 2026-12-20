@@ -30,6 +30,7 @@ const feedbackOutput = "feedbacks";
 const siteLogOutput = "siteLogs";
 const focusStatus = "focusStatus";
 const chatHistoryOutput = "chatHistory";
+const judgeVerdictsOutput = "judgeVerdicts";
 
 function isPlaceholderFirebaseConfig(credentials) {
     const projectId = credentials?.projectId || "";
@@ -441,6 +442,12 @@ class Firebase {
             data,
             true
         );
+    }
+
+    /** Shadow-judge verdict, one document per judge call (DECISIONS #9). */
+    logJudgeVerdict(data) {
+        if (!DO_LOG_DATA) return;
+        return this.writeData(judgeVerdictsOutput, data);
     }
 
     logChatHistory(data) {

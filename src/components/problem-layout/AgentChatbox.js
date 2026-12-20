@@ -39,6 +39,7 @@ import {
     shouldPenalizeAgentOnOpen,
 } from '../../util/helpPenaltyMode.js';
 import { resolveChatModel } from '../../util/chatModel.js';
+import { isShadowJudgeLesson } from '../../util/shadowJudge.js';
 import { collectLessonTopics, isFullChatLesson, isOfficeHoursLesson, resolveFullChatPrompt } from '../../util/officeHours.js';
 import { chooseVariables, variabilize } from '../../platform-logic/variabilize.js';
 import { boundChatMessages, historyPageMessages } from '../../util/chatHistory.js';
@@ -712,7 +713,10 @@ class AgentChatbox extends React.Component {
         if (this._isOfficeHours()) {
             return;
         }
-        if (!shouldJudgeAgentAnswerReveal({ mode: this._getChatPenaltyMode() })) {
+        // Shadow judge (DECISIONS #9): judge in every arm; Problem.js decides
+        // whether the verdict counts (only AnswerReveal) and logs it.
+        const shadow = isShadowJudgeLesson(this.props.lesson) && this.props.judgeTracker;
+        if (!shadow && !shouldJudgeAgentAnswerReveal({ mode: this._getChatPenaltyMode() })) {
             return;
         }
         const text = (assistantText || '').trim();
@@ -724,19 +728,38 @@ class AgentChatbox extends React.Component {
         const answers = this._resolveStepAnswers(step);
         if (!answers.length) return;
 
-        try {
-            const result = await agentHelper.judgeAnswerReveal({
-                assistantMessage: text,
-                stepAnswers: answers,
-                problemContext: this.getProblemContext(),
+        const judgeArgs = {
+            assistantMessage: text,
+            stepAnswers: answers,
+            problemContext: this.getProblemContext(),
+            stepId: step?.id || null,
+            chatPrompt: this.props.lesson?.chat_prompt || 'PROMPTv2b.txt',
+            chatDisplayMode: this.props.lesson?.chat_display_mode ?? 'Off',
+            chatPenaltyMode: this._getChatPenaltyMode(),
+            chatModel: resolveChatModel(this.props.lesson),
+            lessonId: this.props.lesson?.id || null,
+            condition: this.props.condition,
+        };
+
+        if (shadow) {
+            // Stop rule (G2-Q3): no call once the step was judged "revealed"
+            // or its first attempt was submitted.
+            const tracker = this.props.judgeTracker;
+            if (!tracker.canJudge(stepIndex)) return;
+            tracker.track(stepIndex, agentHelper.judgeAnswerReveal(judgeArgs), {
                 stepId: step?.id || null,
-                chatPrompt: this.props.lesson?.chat_prompt || 'PROMPTv2b.txt',
-                chatDisplayMode: this.props.lesson?.chat_display_mode ?? 'Off',
-                chatPenaltyMode: this._getChatPenaltyMode(),
-                chatModel: resolveChatModel(this.props.lesson),
+                problemId: this.props.problem?.id || null,
                 lessonId: this.props.lesson?.id || null,
-                condition: this.props.condition,
+                chatPenaltyMode: this._getChatPenaltyMode(),
+                chatSessionId: this.getSessionId() || null,
+                turnId: agentHelper.getTurnId?.() || null,
+                assistantCharCount: text.length,
             });
+            return;
+        }
+
+        try {
+            const result = await agentHelper.judgeAnswerReveal(judgeArgs);
             if (result?.answerRevealed) {
                 this.props.applyHelpPenalty?.(stepIndex);
             }

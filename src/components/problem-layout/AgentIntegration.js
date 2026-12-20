@@ -33,6 +33,7 @@ class AgentIntegration extends React.Component {
             onPromoLayoutChange,
             onPromoEligibilityChange,
             applyHelpPenalty,
+            judgeTracker,
             chatPenaltyMode,
         } = this.props;
 
@@ -61,6 +62,7 @@ class AgentIntegration extends React.Component {
                 onPromoLayoutChange={onPromoLayoutChange}
                 onPromoEligibilityChange={onPromoEligibilityChange}
                 applyHelpPenalty={applyHelpPenalty}
+                judgeTracker={judgeTracker}
                 chatPenaltyMode={chatPenaltyMode}
             />
         );
