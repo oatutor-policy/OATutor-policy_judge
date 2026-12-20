@@ -33,12 +33,16 @@ const bktFiles = {
 const skillModel = read("skillModel.json");
 
 // ---------- problems by lessonId ----------
+// Practice length under fixedLength (Q4, DECISIONS #8). The platform also picks
+// problems WITHOUT a lessonId by KC, so each problem must carry one (below).
+const PRACTICE_PROBLEMS = 5;
 const poolDir = path.join(dest, "content-pool");
 const problemsByLesson = {};
 for (const id of fs.readdirSync(poolDir)) {
   const f = path.join(poolDir, id, `${id}.json`);
   if (!fs.existsSync(f)) continue;
   const p = JSON.parse(fs.readFileSync(f, "utf8"));
+  expect(Boolean(p.lessonId), `problem ${id}: no lessonId (would be picked by KC in any lesson)`);
   (problemsByLesson[p.lessonId] ||= []).push(p);
 }
 
@@ -106,6 +110,9 @@ for (const l of lessons) {
     const arm = l.metaId.split("-").pop();
     expect(l.chat_display_mode === "Window", `${who}: chat_display_mode is ${l.chat_display_mode}, expected Window`);
     expect(l.fixedLength === true, `${who}: fixedLength is not true`);
+    // fixedLength runs every problem of the lesson once (Q4): 5 = the design.
+    expect((problemsByLesson[l.id] || []).length === PRACTICE_PROBLEMS,
+      `${who}: ${(problemsByLesson[l.id] || []).length} problems, expected ${PRACTICE_PROBLEMS}`);
     expect(l.chat_penalty_mode === config.arms[arm],
       `${who}: chat_penalty_mode ${l.chat_penalty_mode}, expected ${config.arms[arm]}`);
     expect(l.chat_prompt === config.practice.chat_prompt, `${who}: chat_prompt ${l.chat_prompt}`);

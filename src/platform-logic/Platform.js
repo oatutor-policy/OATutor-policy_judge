@@ -709,7 +709,13 @@ class Platform extends React.Component {
       }
     }
 
-    chosenProblem = context.heuristic(problems, this.completedProbs, getLessonThreshold(this.lesson));
+    // fixedLength (study flag, off by default): every problem of the lesson is
+    // worked through once, mastered or not. A threshold of Infinity keeps the
+    // heuristic from skipping mastered problems; ties (one shared KC) still
+    // break at random, so the order stays randomised.
+    const fixedLength = this.lesson?.fixedLength === true;
+    const selectionThreshold = fixedLength ? Infinity : getLessonThreshold(this.lesson);
+    chosenProblem = context.heuristic(problems, this.completedProbs, selectionThreshold);
 
     const objectives = Object.keys(this.lesson.learningObjectives);
     let score = objectives.reduce((x, y) => {
@@ -718,7 +724,9 @@ class Platform extends React.Component {
     score = getNormalizedMastery(score / objectives.length, this.lesson);
     this.displayMastery(score);
 
-    const allMastered = score >= 1;
+    // Under fixedLength a full bar does not end the lesson; running out of
+    // problems does (below).
+    const allMastered = !fixedLength && score >= 1;
     if (this.lesson?.isPartOfMetaLesson) {
       console.log("[NextProblem TEST] allMastered:", allMastered, "| chosenProblem:", chosenProblem, "| isPartOfMetaLesson:", this.lesson?.isPartOfMetaLesson, "| hasMetaLesson:", !!this.metaLesson);
     }
@@ -726,6 +734,15 @@ class Platform extends React.Component {
     if (allMastered) {
       if (this.lesson?.isPartOfMetaLesson && this.metaLesson) {
         console.log("[NextProblem TEST] EXIT: meta-lesson guard, no status set");
+        return null;
+      }
+      this.setState({ status: "completed" });
+      return null;
+    } else if (chosenProblem == null && fixedLength) {
+      // All problems done: inside a meta lesson the caller moves on to the next
+      // sub-lesson (same exit as the mastery guard above), otherwise the lesson
+      // is complete. Never recycles.
+      if (this.lesson?.isPartOfMetaLesson && this.metaLesson) {
         return null;
       }
       this.setState({ status: "completed" });
@@ -804,7 +821,7 @@ class Platform extends React.Component {
 
   displayMastery = (mastery) => {
     this.setState({ mastery: mastery });
-    if (!this.lesson?.enableCompletionMode && mastery >= 1) {
+    if (!this.lesson?.enableCompletionMode && this.lesson?.fixedLength !== true && mastery >= 1) {
       if (this.lesson?.isPartOfMetaLesson && this.metaLesson) {
         return;
       }
