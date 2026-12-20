@@ -9,8 +9,10 @@
  * The approved text must cover at least these data points (TODO):
  *   1. Chat messages are sent to OpenAI (tutor model and the leak judge).
  *   2. The Prolific ID (plus study and session id) is stored with every record.
- *   3. Tab switches and paste length, if logOutsideHelp is turned on.
+ *   3. Paste length and where it went (never the text), if logPasteLength is on.
  *   4. Automated verdicts on whether the tutor revealed an answer.
+ *   5. Window focus/blur (= tab switches): upstream's TabFocusTracker logs it to
+ *      focusStatus on every lesson, ALWAYS (no flag).
  *   (+ check: the lab database makes chatSessions publicly readable.)
  *
  * Bump CONSENT_VERSION whenever the wording changes materially -- the gate
@@ -39,7 +41,8 @@ const CONSENT_SECTIONS = [
         bullets: [
             "TODO: your messages to the AI tutor are sent to OpenAI.",
             "TODO: your Prolific ID is stored with your answers.",
-            "TODO: tab switches and the length of pasted text (only if enabled).",
+            "TODO: the length of pasted text, never the text itself (only if enabled).",
+            "TODO: when the study window gains or loses focus, e.g. switching tabs (always recorded).",
             "TODO: automated ratings of whether the tutor revealed an answer.",
         ],
     },
