@@ -20,8 +20,8 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 | 6 | Pre/Post: no feedback, no mastery bar/update, chat off | Meta tags | pending | Q5, Q21 |
 | 7 | KC suffix `_pre` / `_acq` / `_post` so pre/practice/post don't share BKT state | `openstax KC` column | pending | Q20 |
 | 8 | Practice runs a fixed 5 items; the mastery bar still shows BKT | `fixedLength` (new) | pending | Q4 |
-| 9 | Judge runs on chatbot replies in all arms; counts only in J. Per step it stops once it returns "revealed" or once the first attempt is made (a reply finishing after the submit is not judged). No message to the participant about a detected leak | `shadowJudge` (new) | pending | Q6, G2-Q3 |
-| 10 | Next waits for pending verdicts; correctness shows at once, the first-attempt BKT update waits (~10 s timeout = no penalty, safety net only) | `waitForJudgeOnSubmit`, `judgeTimeoutMs` (new) | pending | Q6, G2-Q4 |
+| 9 | Judge runs on chatbot replies in all arms; counts only in J. Per step it stops once it returns "revealed" or once the first attempt is made (a reply finishing after the submit is not judged). No message to the participant about a detected leak | `shadowJudge` (new) | `5159313a59` | Q6, G2-Q3 |
+| 10 | Next waits for pending verdicts; correctness shows at once, the first-attempt BKT update waits (~10 s timeout = no penalty, safety net only) | `waitForJudgeOnSubmit`, `judgeTimeoutMs` (new) | `4731ca4a49` | Q6, G2-Q4 |
 | 11 | Rule page (text only, one "I have read this rule" step) before EACH practice; it opens with the mastery sentence. No check before practice. One recall MC at the end, the same in every arm; its `isCorrect` is meaningless, scored in the analysis (chosen rule vs. logged arm), never used for exclusion | Study.xlsx tabs | `8c10256014` (wording placeholder) | Q2, Q22, G2-Q1, G2-Q13, G2-Q18 |
 | 12 | No lesson names shown; neutral transition screen; navigation hidden | — | pending | Q14 |
 | 13 | Completion screen with Prolific code | — | pending | Q8 |
