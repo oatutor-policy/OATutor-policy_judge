@@ -6,6 +6,7 @@
         "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
         "prolificCompletionCode": "TEST-POLICY",
         "hideNavigation": true,
+        "requireConsent": true,
         "lessons": [
             {
                 "id": "5xSUkMIu-GsUP-AvR4sHJfzd",

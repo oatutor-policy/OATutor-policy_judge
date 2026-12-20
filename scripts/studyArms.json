@@ -47,5 +47,6 @@
 
   "_completionCodeComment": "Course-level field read by Platform.js for the end screen. TEST- prefix = placeholder; replace with the real Prolific code before launch.",
   "prolificCompletionCode": "TEST-POLICY",
-  "hideNavigation": true
+  "hideNavigation": true,
+  "requireConsent": true
 }

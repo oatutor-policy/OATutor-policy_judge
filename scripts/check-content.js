@@ -60,6 +60,11 @@ if (!course || !(course.metaLessons || []).length || courses.length !== 1) {
 expect(typeof course.prolificCompletionCode === "string" && course.prolificCompletionCode,
   "course has no prolificCompletionCode");
 expect(course.hideNavigation === true, "course hideNavigation is not true (Q8, Q14)");
+expect(course.requireConsent === true, "course requireConsent is not true (Q7)");
+// Warn (not fail): pilots run on the placeholder; launch needs the approved text
+if (fs.readFileSync(path.join(root, "src", "config", "consentText.js"), "utf8").includes("PLACEHOLDER")) {
+  console.warn("warning: src/config/consentText.js is still the PLACEHOLDER consent text -- replace before launch");
+}
 
 const lessons = course.lessons;
 const byMeta = new Map();

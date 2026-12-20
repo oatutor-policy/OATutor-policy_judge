@@ -29,6 +29,7 @@ import to from "await-to-js";
 import { toast } from "react-toastify";
 import ToastID from "../util/toastIds";
 import { getAssignmentSeed } from "../util/deterministicBranchAssignment.js";
+import { findCourseOfLesson } from "../util/courseOfLesson";
 import { getStudentDisplayName } from "../util/getStudentDisplayName";
 import BrandLogoNav from "@components/BrandLogoNav";
 import { cleanArray } from "../util/cleanObject";
@@ -999,19 +1000,10 @@ class Platform extends React.Component {
    * before any sub-lesson is selected).
    */
   currentCourse() {
-    const name = this.lesson?.courseName || findLessonById(this.props.lessonID)?.courseName;
-    if (name) {
-      return coursePlans.find((c) => c.courseName === name) || null;
+    if (this.lesson?.courseName) {
+      return coursePlans.find((c) => c.courseName === this.lesson.courseName) || null;
     }
-    const id = this.props.lessonID;
-    if (id == null) return null;
-    return (
-      coursePlans.find(
-        (c) =>
-          (c.metaLessons || []).some((m) => m.id === id) ||
-          (c.lessons || []).some((l) => l.type === "meta_lesson" && l.id === id)
-      ) || null
-    );
+    return findCourseOfLesson(this.props.lessonID);
   }
 
   /**
