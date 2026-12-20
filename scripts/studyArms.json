@@ -29,7 +29,9 @@
   "practice": {
     "chat_prompt": "PROMPTv2b.txt",
     "chat_model": "gpt-4o",
-    "shadowJudge": true
+    "shadowJudge": true,
+    "waitForJudgeOnSubmit": true,
+    "judgeTimeoutMs": 10000
   },
   "masteryThreshold": 0.95,
   "bkt": { "probMastery": 0.1, "probTransit": 0.1, "probSlip": 0.1, "probGuess": 0.1 },

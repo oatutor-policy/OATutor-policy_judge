@@ -150,7 +150,9 @@
                 "chat_penalty_mode": "OnOpen",
                 "chat_prompt": "PROMPTv2b.txt",
                 "chat_model": "gpt-4o",
-                "shadowJudge": true
+                "shadowJudge": true,
+                "waitForJudgeOnSubmit": true,
+                "judgeTimeoutMs": 10000
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -170,7 +172,9 @@
                 "chat_penalty_mode": "OnOpen",
                 "chat_prompt": "PROMPTv2b.txt",
                 "chat_model": "gpt-4o",
-                "shadowJudge": true
+                "shadowJudge": true,
+                "waitForJudgeOnSubmit": true,
+                "judgeTimeoutMs": 10000
             },
             {
                 "id": "tKX2EUZO-f2DB-kPdHevwHbp",
@@ -226,7 +230,9 @@
                 "chat_penalty_mode": "Never",
                 "chat_prompt": "PROMPTv2b.txt",
                 "chat_model": "gpt-4o",
-                "shadowJudge": true
+                "shadowJudge": true,
+                "waitForJudgeOnSubmit": true,
+                "judgeTimeoutMs": 10000
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -246,7 +252,9 @@
                 "chat_penalty_mode": "Never",
                 "chat_prompt": "PROMPTv2b.txt",
                 "chat_model": "gpt-4o",
-                "shadowJudge": true
+                "shadowJudge": true,
+                "waitForJudgeOnSubmit": true,
+                "judgeTimeoutMs": 10000
             },
             {
                 "id": "1v89hTmZ-w8IK-OPP6k6mxtW",
@@ -302,7 +310,9 @@
                 "chat_penalty_mode": "AnswerReveal",
                 "chat_prompt": "PROMPTv2b.txt",
                 "chat_model": "gpt-4o",
-                "shadowJudge": true
+                "shadowJudge": true,
+                "waitForJudgeOnSubmit": true,
+                "judgeTimeoutMs": 10000
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -322,7 +332,9 @@
                 "chat_penalty_mode": "AnswerReveal",
                 "chat_prompt": "PROMPTv2b.txt",
                 "chat_model": "gpt-4o",
-                "shadowJudge": true
+                "shadowJudge": true,
+                "waitForJudgeOnSubmit": true,
+                "judgeTimeoutMs": 10000
             }
         ],
         "metaLessons": [

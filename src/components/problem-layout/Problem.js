@@ -66,6 +66,7 @@ import {
     ShadowJudgeTracker,
     judgeTimeoutMs,
     verdictCounts,
+    waitsForJudge,
 } from '../../util/shadowJudge.js';
 
 class Problem extends React.Component {
@@ -115,6 +116,8 @@ class Problem extends React.Component {
             counts: () => verdictCounts(this.props.lesson),
             onVerdict: this.handleJudgeVerdict,
         });
+        // First-attempt BKT updates waiting for judge verdicts (DECISIONS #10).
+        this.pendingMasteryUpdates = new Set();
 
         this.state = {
             // metaCollapsed: false,
@@ -698,10 +701,83 @@ class Problem extends React.Component {
             this.applyHelpPenalty(record.stepIndex);
         }
         this.context?.firebase?.logJudgeVerdict?.({
+            event: "verdict",
             ...record,
             problemID: record.problemId || this.props.problem?.id || null,
             shadowJudge: true,
         });
+    };
+
+    /**
+     * DECISIONS #10: the first-attempt BKT update of a step waits for the
+     * judge calls still running for it (at most judgeTimeoutMs; a timeout =
+     * no penalty). Correctness was already shown. Returns a promise that
+     * resolves once BKT and the bar are updated.
+     * NB: ProblemCard logs the answerStep right after answerMade, so in this
+     * case its masteryScore is the value BEFORE the update; the "wait"
+     * record in judgeVerdicts carries the value after it.
+     */
+    deferMasteryUpdate = (cardIndex, kcs, isCorrect, helpPending, stepId) => {
+        const tracker = this.judgeTracker;
+        tracker.timeoutMs = judgeTimeoutMs(this.props.lesson);
+        const problemId = this.props.problem?.id || null;
+        const p = tracker.waitForStep(cardIndex).then((w) => {
+            const bktIsCorrect = helpPending || w.revealed ? false : isCorrect;
+            for (const kc of kcs) {
+                update(this.bktParams[kc], bktIsCorrect);
+            }
+            this.refreshMasteryDisplay();
+            // The answerStep log was written at submit time (keeps attempt
+            // order), so its masteryScore is pre-update; the post-update
+            // values are here.
+            const { masteryScore, kcMastery } = this.getMasteryData(kcs);
+            this.context?.firebase?.logJudgeVerdict?.({
+                event: "wait",
+                problemID: problemId,
+                stepId,
+                stepIndex: cardIndex,
+                lessonId: this.props.lesson?.id || null,
+                chatPenaltyMode: this.chatPenaltyMode,
+                waitMs: w.waitMs,
+                timedOut: w.timedOut,
+                revealedInTime: w.revealed,
+                helpPendingAtSubmit: helpPending,
+                isCorrect,
+                bktIsCorrect,
+                masteryScoreAfter: masteryScore,
+                kcMasteryAfter: kcMastery,
+                shadowJudge: true,
+            });
+        }).catch((err) => {
+            console.warn('[shadowJudge] deferred mastery update failed', err);
+        });
+        this.pendingMasteryUpdates.add(p);
+        p.finally(() => this.pendingMasteryUpdates.delete(p));
+        return p;
+    };
+
+    /** Upstream's bar/canvas refresh after a BKT update (moved out of answerMade). */
+    refreshMasteryDisplay = () => {
+        if (this.context.debug) return;
+        const { lesson } = this.props;
+        const objectives = Object.keys(lesson.learningObjectives);
+        objectives.unshift(0);
+        let score = objectives.reduce((x, y) => {
+            return x + this.bktParams[y].probMastery;
+        });
+        score = getNormalizedMastery(score / (objectives.length - 1), lesson);
+        this.props.displayMastery(score);
+
+        const relevantKc = {};
+        Object.keys(lesson.learningObjectives).forEach((x) => {
+            relevantKc[x] = this.bktParams[x].probMastery;
+        });
+
+        // In completion mode, Platform.js posts the completion percentage
+        // after each problem is finished to avoid double-posting.
+        if (!this.props.lesson?.enableCompletionMode) {
+            this.updateCanvas(score, relevantKc);
+        }
     };
 
     answerMade = (cardIndex, kcArray, isCorrect, attemptedAnswer, questionText) => {
@@ -736,6 +812,8 @@ class Problem extends React.Component {
         const helpPending = Boolean(helpPenaltyPendingByStep?.[cardIndex]);
         // Deferred help penalty: first graded attempt gets no mastery credit.
         const bktIsCorrect = helpPending ? false : isCorrect;
+        // DECISIONS #10: promise of a BKT update that waits for the judge.
+        let masteryUpdate = null;
 
         if (stepStates[cardIndex] == null) {
             // Stop rule (G2-Q3): no judge calls for this step from now on.
@@ -744,6 +822,12 @@ class Problem extends React.Component {
                 kcArray = [];
             }
             const _kcArray = cleanArray(kcArray);
+            const waitForJudge =
+                waitsForJudge(lesson) &&
+                this.doMasteryUpdate &&
+                !firstAttempts[cardIndex] &&
+                this.judgeTracker.hasPending(cardIndex);
+            const deferredKcs = [];
             let markFirstAttempt = false;
             for (const kc of _kcArray) {
                 if (!this.bktParams[kc]) {
@@ -761,11 +845,24 @@ class Problem extends React.Component {
                 }
                 if (this.doMasteryUpdate && (firstAttempts[cardIndex] === undefined || firstAttempts[cardIndex] === false)) {
                     markFirstAttempt = true;
-                    update(this.bktParams[kc], bktIsCorrect);
+                    if (waitForJudge) {
+                        deferredKcs.push(kc);
+                    } else {
+                        update(this.bktParams[kc], bktIsCorrect);
+                    }
                 }
             }
             if (markFirstAttempt) {
                 firstAttempts[cardIndex] = true;
+            }
+            if (deferredKcs.length) {
+                masteryUpdate = this.deferMasteryUpdate(
+                    cardIndex,
+                    deferredKcs,
+                    isCorrect,
+                    helpPending,
+                    problem.steps[cardIndex]?.id || null
+                );
             }
         }
 
@@ -777,26 +874,8 @@ class Problem extends React.Component {
             });
         }
 
-        if (!this.context.debug) {
-            const objectives = Object.keys(lesson.learningObjectives);
-            objectives.unshift(0);
-            let score = objectives.reduce((x, y) => {
-                return x + this.bktParams[y].probMastery;
-            });
-            score = getNormalizedMastery(score / (objectives.length - 1), lesson);
-            //console.log(this.context.studentName + " " + score);
-            this.props.displayMastery(score);
-
-            const relevantKc = {};
-            Object.keys(lesson.learningObjectives).forEach((x) => {
-                relevantKc[x] = this.bktParams[x].probMastery;
-            });
-
-            // In completion mode, Platform.js posts the completion percentage
-            // after each problem is finished to avoid double-posting.
-            if (!this.props.lesson?.enableCompletionMode) {
-                this.updateCanvas(score, relevantKc);
-            }
+        if (!masteryUpdate) {
+            this.refreshMasteryDisplay();
         }
 
         const nextStepStates = {
@@ -837,7 +916,7 @@ class Problem extends React.Component {
                 });
             }
             // don't attempt to auto scroll to next step
-            return;
+            return masteryUpdate;
         }
 
         if (isCorrect) {
@@ -869,6 +948,7 @@ class Problem extends React.Component {
                 });
             }
         }
+        return masteryUpdate;
     };
 
     /**
@@ -902,6 +982,17 @@ class Problem extends React.Component {
     };
 
     clickNextProblem = async () => {
+        // DECISIONS #10: Next waits for BKT updates still waiting for the
+        // judge (bounded by judgeTimeoutMs). No indicator (Q16).
+        if (this.pendingMasteryUpdates.size) {
+            if (this._waitingForJudge) return;
+            this._waitingForJudge = true;
+            try {
+                await Promise.all(Array.from(this.pendingMasteryUpdates));
+            } finally {
+                this._waitingForJudge = false;
+            }
+        }
         scroll.scrollToTop({ duration: 900, smooth: true });
 
         await this.props.problemComplete(this.context);

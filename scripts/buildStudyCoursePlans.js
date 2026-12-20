@@ -129,6 +129,8 @@ function build(tooling) {
           chat_prompt: config.practice.chat_prompt,
           chat_model: config.practice.chat_model,
           shadowJudge: config.practice.shadowJudge, // DECISIONS #9
+          waitForJudgeOnSubmit: config.practice.waitForJudgeOnSubmit, // DECISIONS #10
+          judgeTimeoutMs: config.practice.judgeTimeoutMs,
         }));
     }
   }
