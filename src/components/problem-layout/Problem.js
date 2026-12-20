@@ -68,6 +68,13 @@ import {
     verdictCounts,
     waitsForJudge,
 } from '../../util/shadowJudge.js';
+import {
+    CHAT_REGION_ATTR,
+    CHAT_REGION_VALUE,
+    logsPasteLength,
+    pastedLength,
+    pasteRegion,
+} from '../../util/pasteLength.js';
 
 class Problem extends React.Component {
     static defaultProps = {
@@ -164,6 +171,7 @@ class Problem extends React.Component {
     }
 
     componentDidMount() {
+        this._bindPasteLogging();
         const h = this.bannerRef.current?.offsetHeight || 0;
         this.setState({ bannerHeight: h });
         const { lesson } = this.props;
@@ -534,12 +542,54 @@ class Problem extends React.Component {
     };
 
     componentWillUnmount() {
+        this._unbindPasteLogging();
         document["oats-meta-courseName"] = "";
         document["oats-meta-textbookName"] = "";
         this._unbindMathKeyboardVisibility();
         this._unbindDesktopFabPromoOverlapWatch();
         if (this.ttsPlayer) this.ttsPlayer.destroy();
         Object.values(this.stepTTSPlayers).forEach(p => p.destroy());
+    }
+
+    /**
+     * logPasteLength (DECISIONS #15): every paste on the page goes to siteLogs
+     * (logType "paste") with its length (never the text), where it went, the
+     * problem, the active step and whether that step had its first attempt.
+     * No UI.
+     */
+    _bindPasteLogging() {
+        if (!logsPasteLength(this.props.lesson) || typeof document === "undefined") return;
+        this._onPaste = (event) => {
+            try {
+                const active = this.props.problem ? this.getActiveStepData() : null;
+                const stepIndex = active ? active.stepIndex : null;
+                const stepState = stepIndex != null ? this.state.stepStates[stepIndex] : undefined;
+                this.context?.firebase?.submitSiteLog(
+                    "paste",
+                    pasteRegion(event.target),
+                    {
+                        length: pastedLength(event),
+                        lessonId: this.props.lesson?.id || null,
+                        stepIndex,
+                        firstAttemptMade: stepState != null,
+                        stepCorrect: stepState == null ? null : stepState === true,
+                        problemFinished: Boolean(this.state.problemFinished),
+                    },
+                    this.props.problem?.id || "n/a"
+                );
+            } catch (err) {
+                // logging must never break the problem view
+                console.debug("could not log paste", err);
+            }
+        };
+        document.addEventListener("paste", this._onPaste, true);
+    }
+
+    _unbindPasteLogging() {
+        if (this._onPaste) {
+            document.removeEventListener("paste", this._onPaste, true);
+            this._onPaste = null;
+        }
     }
 
     updateCanvas = async (mastery, components) => {
@@ -2129,6 +2179,7 @@ class Problem extends React.Component {
 
                 {/* AI Agent Chatbot */}
                 {chatDisplayMode === 'Window' && (
+                    <div {...{ [CHAT_REGION_ATTR]: CHAT_REGION_VALUE }} style={{ display: "contents" }}>
                     <AgentIntegration
                         problem={problem}
                         lesson={this.props.lesson}
@@ -2154,6 +2205,7 @@ class Problem extends React.Component {
                         chatPenaltyMode={this.chatPenaltyMode}
                         condition="window"
                     />
+                    </div>
                 )}
             </>
         );

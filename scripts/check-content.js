@@ -61,6 +61,11 @@ expect(typeof course.prolificCompletionCode === "string" && course.prolificCompl
   "course has no prolificCompletionCode");
 expect(course.hideNavigation === true, "course hideNavigation is not true (Q8, Q14)");
 expect(course.requireConsent === true, "course requireConsent is not true (Q7)");
+expect(typeof config.logPasteLength === "boolean", "studyArms.json logPasteLength is not a boolean");
+for (const l of course.lessons) {
+  expect(l.logPasteLength === config.logPasteLength,
+    `${l.id}: logPasteLength differs from studyArms.json (DECISIONS #15)`);
+}
 // Warn (not fail): pilots run on the placeholder; launch needs the approved text
 if (fs.readFileSync(path.join(root, "src", "config", "consentText.js"), "utf8").includes("PLACEHOLDER")) {
   console.warn("warning: src/config/consentText.js is still the PLACEHOLDER consent text -- replace before launch");

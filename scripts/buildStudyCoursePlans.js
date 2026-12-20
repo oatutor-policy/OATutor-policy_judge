@@ -135,6 +135,10 @@ function build(tooling) {
     }
   }
 
+  // paste length (DECISIONS #15): same value on every lesson, pre/post
+  // included -- outside help matters most on the tests
+  for (const l of lessons) l.logPasteLength = config.logPasteLength === true;
+
   const branches = [];
   for (const a of arms) {
     for (const order of config.orders) {

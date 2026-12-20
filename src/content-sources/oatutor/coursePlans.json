@@ -24,7 +24,8 @@
                 "giveHintOnIncorrect": false,
                 "giveDynamicHint": false,
                 "metaId": "pre-CollegeAlgebra",
-                "displayName": "Warm-up"
+                "displayName": "Warm-up",
+                "logPasteLength": false
             },
             {
                 "id": "4XwkPYNu-evSI-yOT4If6Ckn",
@@ -42,7 +43,8 @@
                 "giveHintOnIncorrect": false,
                 "giveDynamicHint": false,
                 "metaId": "post-CollegeAlgebra",
-                "displayName": "Check"
+                "displayName": "Check",
+                "logPasteLength": false
             },
             {
                 "id": "7LiFkRZw-Rx1l-sv9PtbRozB",
@@ -60,7 +62,8 @@
                 "giveHintOnIncorrect": false,
                 "giveDynamicHint": false,
                 "metaId": "pre-Stats",
-                "displayName": "Warm-up"
+                "displayName": "Warm-up",
+                "logPasteLength": false
             },
             {
                 "id": "vsJeUlzO-uJV6-X5uugQLEjc",
@@ -78,7 +81,8 @@
                 "giveHintOnIncorrect": false,
                 "giveDynamicHint": false,
                 "metaId": "post-Stats",
-                "displayName": "Check"
+                "displayName": "Check",
+                "logPasteLength": false
             },
             {
                 "id": "AXZgzM8b-xOLd-0UociA8fzi",
@@ -96,7 +100,8 @@
                 "giveDynamicHint": false,
                 "giveStuFeedback": false,
                 "metaId": "recall",
-                "displayName": "Last question"
+                "displayName": "Last question",
+                "logPasteLength": false
             },
             {
                 "id": "LfrgUZYg-23iv-b9ThKY7xSt",
@@ -114,7 +119,8 @@
                 "giveDynamicHint": false,
                 "giveStuFeedback": true,
                 "metaId": "policy-0",
-                "displayName": "Instructions"
+                "displayName": "Instructions",
+                "logPasteLength": false
             },
             {
                 "id": "sk1c4x7Y-valr-0V56ml2gpw",
@@ -132,7 +138,8 @@
                 "giveDynamicHint": false,
                 "giveStuFeedback": true,
                 "metaId": "reminder-0",
-                "displayName": "Instructions"
+                "displayName": "Instructions",
+                "logPasteLength": false
             },
             {
                 "id": "JSFO2BpY-4JfR-NlSjZTzlgl",
@@ -154,7 +161,8 @@
                 "chat_model": "gpt-4o",
                 "shadowJudge": true,
                 "waitForJudgeOnSubmit": true,
-                "judgeTimeoutMs": 10000
+                "judgeTimeoutMs": 10000,
+                "logPasteLength": false
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -176,7 +184,8 @@
                 "chat_model": "gpt-4o",
                 "shadowJudge": true,
                 "waitForJudgeOnSubmit": true,
-                "judgeTimeoutMs": 10000
+                "judgeTimeoutMs": 10000,
+                "logPasteLength": false
             },
             {
                 "id": "tKX2EUZO-f2DB-kPdHevwHbp",
@@ -194,7 +203,8 @@
                 "giveDynamicHint": false,
                 "giveStuFeedback": true,
                 "metaId": "policy-1",
-                "displayName": "Instructions"
+                "displayName": "Instructions",
+                "logPasteLength": false
             },
             {
                 "id": "sYT91Rrt-YXrt-oYn1WD1dn9",
@@ -212,7 +222,8 @@
                 "giveDynamicHint": false,
                 "giveStuFeedback": true,
                 "metaId": "reminder-1",
-                "displayName": "Instructions"
+                "displayName": "Instructions",
+                "logPasteLength": false
             },
             {
                 "id": "JSFO2BpY-4JfR-NlSjZTzlgl",
@@ -234,7 +245,8 @@
                 "chat_model": "gpt-4o",
                 "shadowJudge": true,
                 "waitForJudgeOnSubmit": true,
-                "judgeTimeoutMs": 10000
+                "judgeTimeoutMs": 10000,
+                "logPasteLength": false
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -256,7 +268,8 @@
                 "chat_model": "gpt-4o",
                 "shadowJudge": true,
                 "waitForJudgeOnSubmit": true,
-                "judgeTimeoutMs": 10000
+                "judgeTimeoutMs": 10000,
+                "logPasteLength": false
             },
             {
                 "id": "1v89hTmZ-w8IK-OPP6k6mxtW",
@@ -274,7 +287,8 @@
                 "giveDynamicHint": false,
                 "giveStuFeedback": true,
                 "metaId": "policy-J",
-                "displayName": "Instructions"
+                "displayName": "Instructions",
+                "logPasteLength": false
             },
             {
                 "id": "7NUFGaUC-kW4n-aGPGDq2oEz",
@@ -292,7 +306,8 @@
                 "giveDynamicHint": false,
                 "giveStuFeedback": true,
                 "metaId": "reminder-J",
-                "displayName": "Instructions"
+                "displayName": "Instructions",
+                "logPasteLength": false
             },
             {
                 "id": "JSFO2BpY-4JfR-NlSjZTzlgl",
@@ -314,7 +329,8 @@
                 "chat_model": "gpt-4o",
                 "shadowJudge": true,
                 "waitForJudgeOnSubmit": true,
-                "judgeTimeoutMs": 10000
+                "judgeTimeoutMs": 10000,
+                "logPasteLength": false
             },
             {
                 "id": "sYo2u1DT-fte0-RhFbXhswQy",
@@ -336,7 +352,8 @@
                 "chat_model": "gpt-4o",
                 "shadowJudge": true,
                 "waitForJudgeOnSubmit": true,
-                "judgeTimeoutMs": 10000
+                "judgeTimeoutMs": 10000,
+                "logPasteLength": false
             }
         ],
         "metaLessons": [
