@@ -28,6 +28,7 @@ import {
 import to from "await-to-js";
 import { toast } from "react-toastify";
 import ToastID from "../util/toastIds";
+import { getAssignmentSeed } from "../util/deterministicBranchAssignment.js";
 import { getStudentDisplayName } from "../util/getStudentDisplayName";
 import BrandLogoNav from "@components/BrandLogoNav";
 import { cleanArray } from "../util/cleanObject";
@@ -415,8 +416,14 @@ class Platform extends React.Component {
     const order = metaLesson.order || "sequence";
     const choose = metaLesson.choose || "all";
 
-    const stableUserId = this.user?.user_id;
+    const assignmentSeed = getAssignmentSeed({
+      lmsUserId: this.user?.user_id,
+      prolificPid: this.context?.prolific_pid,
+      oatsUserId: this.context?.userID,
+    });
+    const stableUserId = assignmentSeed?.seed;
     const useDeterministicAssignment = Boolean(stableUserId);
+    console.log("[selectMetaLesson TEST] assignmentSeedSource:", assignmentSeed?.source);
 
     const resolvedLessonIds = useDeterministicAssignment
       ? resolveMetaLessonDeterministic(metaLesson, stableUserId, findLessonById, findMetaLessonById)

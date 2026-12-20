@@ -51,3 +51,27 @@ export function getDeterministicBranchIndex(userId, numberOfChoices) {
     }
     return hashUserIdToInt(userId) % numberOfChoices;
 }
+
+/**
+ * Picks the id that seeds the deterministic branch assignment, in order:
+ * the LMS user id (upstream; absent on Prolific), the Prolific PID (same arm on
+ * reload and on another device), then the browser's oats_user_id (direct links
+ * without a PID; same arm on reload in this browser). The oats_user_id fallback
+ * means the random, browser-persisted path is never taken: every participant
+ * gets a seeded, reproducible arm (experiment_engineering.org Q3).
+ *
+ * @return {{seed: string, source: string} | null} null only if no id exists
+ */
+export function getAssignmentSeed({ lmsUserId, prolificPid, oatsUserId } = {}) {
+    const candidates = [
+        ["lms_user_id", lmsUserId],
+        ["prolific_pid", prolificPid],
+        ["oats_user_id", oatsUserId],
+    ];
+    for (const [source, value] of candidates) {
+        if (value != null && String(value).trim() !== "") {
+            return { seed: String(value), source };
+        }
+    }
+    return null;
+}
