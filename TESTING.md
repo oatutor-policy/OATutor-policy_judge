@@ -55,18 +55,20 @@ Records are in the lab Firestore. Filter on `prolific_pid == "TEST_n"`.
 
 ## 3. Navigation and screens (#12, #13)
 
-- [ ] Nothing leads out of the study: no table of contents, the logo is not
-      a link, no back arrow or course name, no "?" (About), no user icon or
-      name, and no sidebar with lesson names.
-- [ ] Still visible: the mastery bar in practice, the badge under the AI
-      tutor, and "Report a problem".
+- [ ] Nothing leads out of the study: no top bar at all (no logo, back
+      arrow, course name, "?", user icon or "Report a problem"), no table of
+      contents, no sidebar with lesson names. The progress bar sits at the
+      very top of the page.
+- [ ] Footer of each problem: the OER and license attribution is plain
+      text, not a link.
+- [ ] Still visible: the mastery bar in practice and the badge under the AI
+      tutor.
 - [ ] After each sub-lesson the screen says "Part x of 9 complete" with one
       "Continue" button, and x counts up 1 to 8.
 - [ ] Order: Pre A → Instructions → Practice A → Post A → Pre B →
       Instructions (reminder) → Practice B → Post B → Last question (#16).
-- [ ] KNOWN, open: the top bar is still there (logo, "Report a problem"),
-      and links in the content or footer (OER and license) still lead out.
-      To be removed later (org TODO).
+- [ ] Not covered: a link the AI tutor writes into its reply. Content
+      links are excluded by `check-content`.
 
 ## 4. Pre / post tests (#6, #7)
 
@@ -99,12 +101,12 @@ Records are in the lab Firestore. Filter on `prolific_pid == "TEST_n"`.
 - [ ] Latency: note the judge latencies from `judgeVerdict` and how often
       the 10 s timeout hit (#10, G2-Q4).
 
-## 6. Hidden skip (upstream, G2-Q2)
+## 6. Hidden skip (upstream, G2-Q2): gone in the study
 
-- [ ] "Report a problem" → submit the form → Next is enabled without a
-      correct answer. This is upstream behaviour and stays. Check that the
-      submission lands in `feedbacks` with the PID, so the analysis can flag
-      skipped items.
+- [ ] With the study link there is no "Report a problem", so Next stays
+      disabled until the step is solved. Participants report problems
+      through Prolific. Without the flag (any upstream course) the skip
+      still works.
 
 ## 7. Last question and end (#11, #13)
 
