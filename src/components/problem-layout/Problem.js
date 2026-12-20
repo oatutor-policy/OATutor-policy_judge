@@ -715,7 +715,7 @@ class Problem extends React.Component {
      * resolves once BKT and the bar are updated.
      * NB: ProblemCard logs the answerStep right after answerMade, so in this
      * case its masteryScore is the value BEFORE the update; the "wait"
-     * record in judgeVerdicts carries the value after it.
+     * record (chatHistory, eventType "judgeWait") carries the value after it.
      */
     deferMasteryUpdate = (cardIndex, kcs, isCorrect, helpPending, stepId) => {
         const tracker = this.judgeTracker;

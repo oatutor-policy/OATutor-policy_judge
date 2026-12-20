@@ -30,7 +30,6 @@ const feedbackOutput = "feedbacks";
 const siteLogOutput = "siteLogs";
 const focusStatus = "focusStatus";
 const chatHistoryOutput = "chatHistory";
-const judgeVerdictsOutput = "judgeVerdicts";
 
 function isPlaceholderFirebaseConfig(credentials) {
     const projectId = credentials?.projectId || "";
@@ -444,10 +443,19 @@ class Firebase {
         );
     }
 
-    /** Shadow-judge verdict, one document per judge call (DECISIONS #9). */
+    /**
+     * Shadow-judge records (DECISIONS #9, #10) go to chatHistory, which the
+     * lab's Firestore rules already allow (they whitelist collections; a new
+     * collection would be denied). eventType "judgeVerdict" = one judge call,
+     * "judgeWait" = one first-attempt BKT update that waited for the judge.
+     */
     logJudgeVerdict(data) {
         if (!DO_LOG_DATA) return;
-        return this.writeData(judgeVerdictsOutput, data);
+        const { event, ...rest } = data || {};
+        return this.writeData(chatHistoryOutput, {
+            eventType: event === "wait" ? "judgeWait" : "judgeVerdict",
+            ...rest,
+        });
     }
 
     logChatHistory(data) {
