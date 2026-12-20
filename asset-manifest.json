@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/OATutor-policy_judge/static/css/main.39cb1bb0.css",
-    "main.js": "/OATutor-policy_judge/static/js/main.46ba9682.js",
+    "main.js": "/OATutor-policy_judge/static/js/main.edf09508.js",
     "static/media/Symbola.svg": "/OATutor-policy_judge/static/media/Symbola.f647c9292a2da02d9ae8.svg",
     "static/media/Symbola.eot": "/OATutor-policy_judge/static/media/Symbola.d25fbd520f6558203fb4.eot",
     "static/media/Symbola.ttf": "/OATutor-policy_judge/static/media/Symbola.1ac5fa7f9b82ed4ce3f3.ttf",
@@ -82,10 +82,10 @@
     "static/media/chat-bubble.svg": "/OATutor-policy_judge/static/media/chat-bubble.a3e6fd914499ad08c4f7f24aefc0e7ea.svg",
     "static/media/arrow.svg": "/OATutor-policy_judge/static/media/arrow.dced2ccdbc30d0d8ac04e695242fea0a.svg",
     "main.39cb1bb0.css.map": "/OATutor-policy_judge/static/css/main.39cb1bb0.css.map",
-    "main.46ba9682.js.map": "/OATutor-policy_judge/static/js/main.46ba9682.js.map"
+    "main.edf09508.js.map": "/OATutor-policy_judge/static/js/main.edf09508.js.map"
   },
   "entrypoints": [
     "static/css/main.39cb1bb0.css",
-    "static/js/main.46ba9682.js"
+    "static/js/main.edf09508.js"
   ]
 }
