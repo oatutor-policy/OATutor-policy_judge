@@ -50,11 +50,13 @@ jobs:
       - name: Run CI install
         run: npm ci
 
-      # Study content must match the design (Q24): red = no deploy.
+      # Study content must match the design (Q24) and the arm assignment must be
+      # even and deterministic (G2-Q6): red = no deploy.
       - name: Check study content
         run: |
           node scripts/buildStudyCoursePlans.js --check
           node scripts/check-content.js
+          node scripts/check-assignment.js
 
       - name: Create Firebase config from secret
         env:
