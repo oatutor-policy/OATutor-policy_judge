@@ -32,7 +32,7 @@
  *   - BKT params of every study KC -> config.bkt (both BKT files)
  *   - practice: chat_penalty_mode per arm, chat_prompt + chat_model identical
  *   - policy / reminder lessons renamed to drop the arm from the name
- *   - course-level prolificCompletionCode
+ *   - course-level prolificCompletionCode, hideNavigation
  *
  * Idempotent: the output depends only on the input file and the config.
  *
@@ -174,6 +174,8 @@ function build(tooling) {
     courseOER: first.courseOER,
     courseLicense: first.courseLicense,
     prolificCompletionCode: config.prolificCompletionCode,
+    // no way out of the study, no lesson names (Platform.hidesNavigation, Q8/Q14)
+    hideNavigation: config.hideNavigation === true,
     lessons,
     metaLessons: [rootMeta, ...branches],
   };

@@ -5,6 +5,7 @@
         "courseOER": "https://openstax.org/details/books/college-algebra-2e <OpenStax: College Algebra>",
         "courseLicense": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
         "prolificCompletionCode": "TEST-POLICY",
+        "hideNavigation": true,
         "lessons": [
             {
                 "id": "5xSUkMIu-GsUP-AvR4sHJfzd",

@@ -59,6 +59,7 @@ if (!course || !(course.metaLessons || []).length || courses.length !== 1) {
 }
 expect(typeof course.prolificCompletionCode === "string" && course.prolificCompletionCode,
   "course has no prolificCompletionCode");
+expect(course.hideNavigation === true, "course hideNavigation is not true (Q8, Q14)");
 
 const lessons = course.lessons;
 const byMeta = new Map();

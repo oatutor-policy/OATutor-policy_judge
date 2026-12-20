@@ -993,6 +993,92 @@ class Platform extends React.Component {
     return { completed, total, percent };
   };
 
+  /**
+   * The course the current route belongs to: of the lesson in progress, else
+   * of the lesson or meta lesson named in the URL (#/lessons/study resolves
+   * before any sub-lesson is selected).
+   */
+  currentCourse() {
+    const name = this.lesson?.courseName || findLessonById(this.props.lessonID)?.courseName;
+    if (name) {
+      return coursePlans.find((c) => c.courseName === name) || null;
+    }
+    const id = this.props.lessonID;
+    if (id == null) return null;
+    return (
+      coursePlans.find(
+        (c) =>
+          (c.metaLessons || []).some((m) => m.id === id) ||
+          (c.lessons || []).some((l) => l.type === "meta_lesson" && l.id === id)
+      ) || null
+    );
+  }
+
+  /**
+   * Course flag hideNavigation (study, off by default): no way out of the
+   * study and no lesson names (Q8, Q14). Hides the table of contents, the
+   * logo link home, the back arrow + course name, the About popup, the login
+   * indicator and the meta-lesson sidebar. The mastery bar and "Report a
+   * problem" stay.
+   */
+  hidesNavigation() {
+    return this.currentCourse()?.hideNavigation === true;
+  }
+
+  /**
+   * End screen of a course with a prolificCompletionCode (study; upstream
+   * courses have none and keep their text). Port of Prolific-Study
+   * c1ed10e9a7: completion link, raw code as fallback. Same code in every arm.
+   */
+  renderProlificCompletion(completionCode) {
+    const completionUrl = `https://app.prolific.com/submissions/complete?cc=${encodeURIComponent(completionCode)}`;
+    return (
+      <div
+        style={{
+          minHeight: "60vh",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+        }}
+      >
+        <h2>Thank you for participating in our study.</h2>
+        <p>Click the link below to complete your submission on Prolific:</p>
+        <a
+          href={completionUrl}
+          style={{
+            fontSize: 20,
+            fontWeight: 600,
+            color: "#1565C0",
+            textDecoration: "underline",
+            padding: "16px 24px",
+            wordBreak: "break-all",
+            maxWidth: "90%",
+          }}
+        >
+          {completionUrl}
+        </a>
+        <p style={{ fontSize: 14, marginTop: 24, color: "#555" }}>
+          If the link does not work, enter this code manually on Prolific:{" "}
+          <code
+            style={{
+              fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+              fontSize: 16,
+              fontWeight: 700,
+              userSelect: "all",
+              padding: "4px 8px",
+              backgroundColor: "#F0F4F5",
+              borderRadius: 4,
+            }}
+          >
+            {completionCode}
+          </code>
+        </p>
+      </div>
+    );
+  }
+
   isMetaLessonSidebarMode() {
     return Boolean(
       this.metaLesson &&
@@ -1207,7 +1293,9 @@ class Platform extends React.Component {
     const inLesson = Boolean(this.props.lessonID);
     const isOfficeHours =
       isFullChatLesson(this.lesson) || isFullChatLesson(currentLesson);
-    const showToc = inLesson && !this.isFromCanvas && !isOfficeHours && !this.isMetaLessonSidebarMode();    
+    const hideNavigation = this.hidesNavigation();
+    const showToc =
+      inLesson && !this.isFromCanvas && !isOfficeHours && !this.isMetaLessonSidebarMode() && !hideNavigation;
     const progressData = this.getProgressBarData();
     const isCompletionMode = this.lesson?.enableCompletionMode;
     const barPercent = isCompletionMode
@@ -1325,8 +1413,8 @@ class Platform extends React.Component {
                       <img src={ToCButton} alt="Table of Contents" style={{ width: 24, height: 24 }} />
                     </IconButton>
                   )}
-                  <BrandLogoNav isPrivileged={this.isPrivileged} />
-                  {inLesson && mobileCourseTitle && (
+                  <BrandLogoNav isPrivileged={this.isPrivileged} noLink={hideNavigation} />
+                  {inLesson && mobileCourseTitle && !hideNavigation && (
                     <div
                       className={classes.mobileCourseTitle}
                       title={mobileCourseTitle}
@@ -1336,15 +1424,19 @@ class Platform extends React.Component {
                     </div>
                   )}
                   <div style={{ display: "flex", alignItems: "center", marginLeft: "auto", flexShrink: 0 }}>
-                    <IconButton aria-label="about" title={`About ${SITE_NAME}`} onClick={this.togglePopup} size="small">
-                      <HelpOutlineOutlinedIcon htmlColor={"#344054"} style={{ fontSize: 28 }} />
-                    </IconButton>
+                    {!hideNavigation && (
+                      <IconButton aria-label="about" title={`About ${SITE_NAME}`} onClick={this.togglePopup} size="small">
+                        <HelpOutlineOutlinedIcon htmlColor={"#344054"} style={{ fontSize: 28 }} />
+                      </IconButton>
+                    )}
                     {this.state.status === "learning" && !isOfficeHours && (
                       <IconButton aria-label="report problem" onClick={this.toggleFeedback} title={"Report Problem"} size="small">
                         <FeedbackOutlinedIcon htmlColor={"#344054"} style={{ fontSize: 26 }} />
                       </IconButton>
                     )}
-                    <img src={userIcon} alt="User Icon" style={{ width: 28, height: 28, marginLeft: 4 }} />
+                    {!hideNavigation && (
+                      <img src={userIcon} alt="User Icon" style={{ width: 28, height: 28, marginLeft: 4 }} />
+                    )}
                   </div>
                   <Popup isOpen={showPopup} onClose={this.togglePopup}>
                     <About />
@@ -1352,8 +1444,8 @@ class Platform extends React.Component {
                 </div>
               ) : (
                 <div role={"navigation"} style={{ display: "flex", alignItems: "center", width: "100%", gap: 16, minWidth: 0 }}>
-                  <BrandLogoNav isPrivileged={this.isPrivileged} />
-                  {!isOfficeHours && tocCourseName && (
+                  <BrandLogoNav isPrivileged={this.isPrivileged} noLink={hideNavigation} />
+                  {!isOfficeHours && tocCourseName && !hideNavigation && (
                     <div style={{ display: "flex", alignItems: "center", gap: 2, minWidth: 0, color: "#344054" }}>
                       {!this.isFromCanvas && (
                         <IconButton onClick={this.handleHierarchyBack} aria-label="Back" size="small">
@@ -1411,19 +1503,25 @@ class Platform extends React.Component {
                             Report a problem
                           </Button>
                         )}
-                        <IconButton
-                          aria-label="about"
-                          title={`About ${SITE_NAME}`}
-                          onClick={this.togglePopup}
-                          size="small"
-                          style={{ width: 32, height: 32 }}
-                        >
-                          <HelpOutlineOutlinedIcon htmlColor={"#253444"} style={{ fontSize: 22 }} />
-                        </IconButton>
+                        {!hideNavigation && (
+                          <IconButton
+                            aria-label="about"
+                            title={`About ${SITE_NAME}`}
+                            onClick={this.togglePopup}
+                            size="small"
+                            style={{ width: 32, height: 32 }}
+                          >
+                            <HelpOutlineOutlinedIcon htmlColor={"#253444"} style={{ fontSize: 22 }} />
+                          </IconButton>
+                        )}
                       </div>
                     )}
-                    <img src={userIcon} alt="User Icon" />
-                    <div style={{ fontWeight: 600 }}>{this.studentNameDisplay}</div>
+                    {!hideNavigation && (
+                      <>
+                        <img src={userIcon} alt="User Icon" />
+                        <div style={{ fontWeight: 600 }}>{this.studentNameDisplay}</div>
+                      </>
+                    )}
                   </div>
                   <Popup isOpen={showPopup} onClose={this.togglePopup}>
                     <About />
@@ -1714,7 +1812,7 @@ class Platform extends React.Component {
             )}
 
 
-            {this.isMetaLessonSidebarMode() &&
+            {this.isMetaLessonSidebarMode() && !hideNavigation &&
             (this.state.status === "learning" || this.state.status === "metaLessonProgress") ? (
               <div style={CONTAINER_STYLE}>{this.renderMetaLessonSidebar()}</div>
             ) : null}
@@ -1789,9 +1887,13 @@ class Platform extends React.Component {
               ""
             )}
             {this.state.status === "graduated" ? (
-              <center>
-                <h2>Thank you for learning with {SITE_NAME}. You have mastered all the skills for this session!</h2>
-              </center>
+              this.currentCourse()?.prolificCompletionCode ? (
+                this.renderProlificCompletion(this.currentCourse().prolificCompletionCode)
+              ) : (
+                <center>
+                  <h2>Thank you for learning with {SITE_NAME}. You have mastered all the skills for this session!</h2>
+                </center>
+              )
             ) : (
               ""
             )}
