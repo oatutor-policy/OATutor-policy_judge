@@ -1012,10 +1012,10 @@ class Platform extends React.Component {
 
   /**
    * Course flag hideNavigation (study, off by default): no way out of the
-   * study and no lesson names (Q8, Q14). Hides the table of contents, the
-   * logo link home, the back arrow + course name, the About popup, the login
-   * indicator and the meta-lesson sidebar. The mastery bar and "Report a
-   * problem" stay.
+   * study and no lesson names (Q8, Q14). Hides the whole top bar (logo,
+   * back arrow + course name, About, login indicator, "Report a problem"),
+   * the table of contents and the meta-lesson sidebar. The mastery bar
+   * stays.
    */
   hidesNavigation() {
     return this.currentCourse()?.hideNavigation === true;
@@ -1336,7 +1336,8 @@ class Platform extends React.Component {
     const PROGRESS_GAP = 20;
     const MAX_PROGRESS_BAR_WIDTH = 900;
     const MIN_PROGRESS_BAR_WIDTH = isMobile ? 0 : 200;
-    const progressStickyTop = isMobile ? 56 : 64;
+    // no top bar with hideNavigation -> the progress bar sticks to the top
+    const progressStickyTop = hideNavigation ? 0 : (isMobile ? 56 : 64);
 
     return (
       <>
@@ -1420,7 +1421,8 @@ class Platform extends React.Component {
               : {}),
           }}
         >
-          {/* Top bar */}
+          {/* Top bar; none with hideNavigation (study: no exits, no "Report a problem") */}
+          {!hideNavigation && (<>
           <AppBar position="fixed" style={{ backgroundColor: "#FFFFFF" }}>
             <Toolbar className={isMobile ? classes.mobileCompactToolbar : undefined}>
               {isMobile ? (
@@ -1434,8 +1436,8 @@ class Platform extends React.Component {
                       <img src={ToCButton} alt="Table of Contents" style={{ width: 24, height: 24 }} />
                     </IconButton>
                   )}
-                  <BrandLogoNav isPrivileged={this.isPrivileged} noLink={hideNavigation} />
-                  {inLesson && mobileCourseTitle && !hideNavigation && (
+                  <BrandLogoNav isPrivileged={this.isPrivileged} />
+                  {inLesson && mobileCourseTitle && (
                     <div
                       className={classes.mobileCourseTitle}
                       title={mobileCourseTitle}
@@ -1445,19 +1447,15 @@ class Platform extends React.Component {
                     </div>
                   )}
                   <div style={{ display: "flex", alignItems: "center", marginLeft: "auto", flexShrink: 0 }}>
-                    {!hideNavigation && (
-                      <IconButton aria-label="about" title={`About ${SITE_NAME}`} onClick={this.togglePopup} size="small">
-                        <HelpOutlineOutlinedIcon htmlColor={"#344054"} style={{ fontSize: 28 }} />
-                      </IconButton>
-                    )}
+                    <IconButton aria-label="about" title={`About ${SITE_NAME}`} onClick={this.togglePopup} size="small">
+                      <HelpOutlineOutlinedIcon htmlColor={"#344054"} style={{ fontSize: 28 }} />
+                    </IconButton>
                     {this.state.status === "learning" && !isOfficeHours && (
                       <IconButton aria-label="report problem" onClick={this.toggleFeedback} title={"Report Problem"} size="small">
                         <FeedbackOutlinedIcon htmlColor={"#344054"} style={{ fontSize: 26 }} />
                       </IconButton>
                     )}
-                    {!hideNavigation && (
-                      <img src={userIcon} alt="User Icon" style={{ width: 28, height: 28, marginLeft: 4 }} />
-                    )}
+                    <img src={userIcon} alt="User Icon" style={{ width: 28, height: 28, marginLeft: 4 }} />
                   </div>
                   <Popup isOpen={showPopup} onClose={this.togglePopup}>
                     <About />
@@ -1465,8 +1463,8 @@ class Platform extends React.Component {
                 </div>
               ) : (
                 <div role={"navigation"} style={{ display: "flex", alignItems: "center", width: "100%", gap: 16, minWidth: 0 }}>
-                  <BrandLogoNav isPrivileged={this.isPrivileged} noLink={hideNavigation} />
-                  {!isOfficeHours && tocCourseName && !hideNavigation && (
+                  <BrandLogoNav isPrivileged={this.isPrivileged} />
+                  {!isOfficeHours && tocCourseName && (
                     <div style={{ display: "flex", alignItems: "center", gap: 2, minWidth: 0, color: "#344054" }}>
                       {!this.isFromCanvas && (
                         <IconButton onClick={this.handleHierarchyBack} aria-label="Back" size="small">
@@ -1524,25 +1522,19 @@ class Platform extends React.Component {
                             Report a problem
                           </Button>
                         )}
-                        {!hideNavigation && (
-                          <IconButton
-                            aria-label="about"
-                            title={`About ${SITE_NAME}`}
-                            onClick={this.togglePopup}
-                            size="small"
-                            style={{ width: 32, height: 32 }}
-                          >
-                            <HelpOutlineOutlinedIcon htmlColor={"#253444"} style={{ fontSize: 22 }} />
-                          </IconButton>
-                        )}
+                        <IconButton
+                          aria-label="about"
+                          title={`About ${SITE_NAME}`}
+                          onClick={this.togglePopup}
+                          size="small"
+                          style={{ width: 32, height: 32 }}
+                        >
+                          <HelpOutlineOutlinedIcon htmlColor={"#253444"} style={{ fontSize: 22 }} />
+                        </IconButton>
                       </div>
                     )}
-                    {!hideNavigation && (
-                      <>
-                        <img src={userIcon} alt="User Icon" />
-                        <div style={{ fontWeight: 600 }}>{this.studentNameDisplay}</div>
-                      </>
-                    )}
+                    <img src={userIcon} alt="User Icon" />
+                    <div style={{ fontWeight: 600 }}>{this.studentNameDisplay}</div>
                   </div>
                   <Popup isOpen={showPopup} onClose={this.togglePopup}>
                     <About />
@@ -1553,6 +1545,7 @@ class Platform extends React.Component {
           </AppBar>
 
           <div className={classes.toolbarOffset} />
+          </>)}
 
 
           {/* Progress Bar */}
