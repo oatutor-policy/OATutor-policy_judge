@@ -2,8 +2,9 @@
  * Check the study's arm assignment before it can deploy (DECISIONS #22, G2-Q6).
  * Runs the shipped assignment code (src/util/deterministicBranchAssignment.js +
  * metaLessonUtils.js) on the built study meta lesson and asserts:
- *   - 10,000 random Prolific-style PIDs spread evenly over the 6 branches
- *     (chi-square, df = 5, p > 0.001: a real skew fails, chance does not);
+ *   - 10,000 Prolific-style PIDs spread evenly over the 6 branches
+ *     (chi-square, df = 5, p > 0.01). The PIDs are fixed (sha256 of an index),
+ *     so the result is the same on every run: CI cannot go red by chance;
  *   - the same PID always gets the same branch;
  *   - the seed order is LMS id > Prolific PID > oats_user_id, and an
  *     oats_user_id alone still gets a branch;
@@ -22,8 +23,10 @@ const root = path.join(__dirname, "..");
 const util = path.join(root, "src", "util");
 const STUDY_META_LESSON = "study";
 const N_RANDOM = 10000;
-// chi-square critical value, df = 5, alpha = 0.001
-const CHI2_CRIT = 20.515;
+// chi-square critical value, df = 5, alpha = 0.01
+const CHI2_CRIT = 15.086;
+/** The i-th fixed test PID: 24 hex chars, like a Prolific id. */
+const fixedPid = (i) => crypto.createHash("sha256").update(`pid-${i}`).digest("hex").slice(0, 24);
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -111,22 +114,21 @@ const assign = (ids) => {
   return { branch: keyToBranch.get(p.join()) ?? null, source: s.source };
 };
 
-// 1. Even spread over random Prolific-style ids (24 hex chars).
+// 1. Even spread over fixed Prolific-style ids (24 hex chars).
 const counts = Object.fromEntries(branches.map((b) => [b, 0]));
 let unassigned = 0;
 for (let i = 0; i < N_RANDOM; i++) {
-  const pid = crypto.randomBytes(12).toString("hex");
-  const { branch } = assign({ prolificPid: pid });
+  const { branch } = assign({ prolificPid: fixedPid(i) });
   if (branch) counts[branch]++; else unassigned++;
 }
-expect(unassigned === 0, `${unassigned} random PIDs got no branch`);
+expect(unassigned === 0, `${unassigned} PIDs got no branch`);
 const expected = N_RANDOM / branches.length;
 const chi2 = Object.values(counts).reduce((s, n) => s + (n - expected) ** 2 / expected, 0);
 expect(chi2 < CHI2_CRIT, `uneven spread: chi2 = ${chi2.toFixed(1)} >= ${CHI2_CRIT}`);
 
 // 2. Deterministic.
 for (let i = 0; i < 200; i++) {
-  const pid = crypto.randomBytes(12).toString("hex");
+  const pid = fixedPid(N_RANDOM + i);
   const a = assign({ prolificPid: pid }).branch;
   expect(a === assign({ prolificPid: pid }).branch, `PID ${pid} changed branch on a second call`);
 }
@@ -153,7 +155,7 @@ for (let i = 1; Object.keys(testPids).length < branches.length && i < 10000; i++
 }
 expect(Object.keys(testPids).length === branches.length, "could not find a TEST_ PID for every branch");
 
-console.log(`spread over ${N_RANDOM} random PIDs (chi2 = ${chi2.toFixed(2)}, df 5, crit ${CHI2_CRIT}):`);
+console.log(`spread over ${N_RANDOM} fixed PIDs (chi2 = ${chi2.toFixed(2)}, df 5, crit ${CHI2_CRIT}):`);
 for (const b of branches) console.log(`  ${b.padEnd(12)} ${String(counts[b]).padStart(5)}`);
 console.log("TEST_ PIDs:");
 for (const b of branches) console.log(`  ${b.padEnd(12)} ${testPids[b] ?? "-"}`);
