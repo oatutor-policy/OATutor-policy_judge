@@ -130,6 +130,7 @@ class App extends React.Component {
             }
 
             // Firebase creation
+            const previousFirebase = this.firebase;
             this.firebase = new Firebase(
                 this.userID,
                 config,
@@ -137,6 +138,14 @@ class App extends React.Component {
                 SITE_VERSION,
                 additionalContext.user
             );
+            // popstate (browser back/forward) rebuilds the logger; keep the arm the
+            // meta lesson assigned, or later rows would log meta_lesson_arm "n/a".
+            if (previousFirebase) {
+                this.firebase.setMetaLessonAssignment(
+                    previousFirebase.metaLessonId,
+                    previousFirebase.metaLessonArm
+                );
+            }
 
             let targetLocation = window.location.href.split("?")[0];
 

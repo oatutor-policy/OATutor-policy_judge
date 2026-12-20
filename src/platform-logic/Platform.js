@@ -539,6 +539,23 @@ class Platform extends React.Component {
     console.log("[selectMetaLesson TEST] resolvedLessonIds:", resolvedLessonIds);
     console.log("[selectMetaLesson TEST] finalSelectedLessonPath:", lessonsToShow);
 
+    // Which arm did the branch land in? The resolver returns leaf lesson ids, so
+    // find the direct child meta lesson whose resolved path is exactly this one.
+    // Matching on the first lesson alone is not enough: several branches can start
+    // with the same lesson (the study's arms share their pre-tests). Tagging the
+    // Firebase session with it is the only way the assignment survives into the data.
+    const samePath = (a, b) => a.length === b.length && a.every((id, i) => id === b[i]);
+    const armMetaLessonId =
+      (metaLesson.lessons || []).find((childId) => {
+        const child = findMetaLessonById(childId);
+        return (
+          Boolean(child) &&
+          samePath(resolveMetaLesson(child, findLessonById, findMetaLessonById), lessonsToShow)
+        );
+      }) || null;
+    this.context?.firebase?.setMetaLessonAssignment?.(metaLesson.id, armMetaLessonId);
+    console.log("[selectMetaLesson TEST] assignedArm:", armMetaLessonId);
+
     this.metaLessonLessons = lessonsToShow;
     this.currentMetaLessonIndex = 0;
 
@@ -722,7 +739,8 @@ class Platform extends React.Component {
         chosenProblem.id,
         chosenProblem.courseName,
         chosenProblem.lesson,
-        this.lesson.learningObjectives
+        this.lesson.learningObjectives,
+        this.lesson
       );
       return chosenProblem;
     }
