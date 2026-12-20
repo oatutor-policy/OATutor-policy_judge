@@ -1159,6 +1159,31 @@ class Platform extends React.Component {
     const totalCount = this.metaLessonLessons.length;
     const metaName = this.metaLesson?.name || "Meta lesson";
 
+    // hideNavigation (study, Q14): neutral text, no lesson names, no way home
+    if (this.hidesNavigation()) {
+      return (
+        <div
+          style={{
+            minHeight: "60vh",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+          }}
+        >
+          <h1>
+            Part {completedCount} of {totalCount} complete
+          </h1>
+          <div style={{ display: "flex", gap: 20, marginTop: 36 }}>
+            <Button variant="contained" color="primary" onClick={this.continueMetaLesson}>
+              Continue
+            </Button>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div
         style={{
