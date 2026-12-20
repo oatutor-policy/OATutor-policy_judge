@@ -46,6 +46,20 @@ for (const id of fs.readdirSync(poolDir)) {
   (problemsByLesson[p.lessonId] ||= []).push(p);
 }
 
+// ---------- no links out of the study (DECISIONS #12) ----------
+// renderText turns [label](https://...) in problem, step and hint text into a
+// link that opens a new tab; the study has no way out.
+const LINK_RE = /\[[^\]]+\]\((https?:\/\/|mailto:)/;
+(function scanForLinks(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) scanForLinks(f);
+    else if (e.name.endsWith(".json"))
+      expect(!LINK_RE.test(fs.readFileSync(f, "utf8")),
+        `${path.relative(poolDir, f)}: markdown link in content (opens a page outside the study)`);
+  }
+})(poolDir);
+
 // ---------- course shape ----------
 expect(courses.length === 1,
   `expected exactly one course (the merged study course), found ${courses.length}`);

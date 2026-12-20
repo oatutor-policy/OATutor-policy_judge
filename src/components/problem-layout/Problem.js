@@ -75,6 +75,7 @@ import {
     pastedLength,
     pasteRegion,
 } from '../../util/pasteLength.js';
+import { findCourseOfLesson } from '../../util/courseOfLesson.js';
 
 class Problem extends React.Component {
     static defaultProps = {
@@ -1625,6 +1626,17 @@ class Problem extends React.Component {
         const { classes, problem, seed, hideHintPanel } = this.props;
         const [oerLink, oerName, licenseLink, licenseName] =
             this.getOerLicense();
+        // hideNavigation (study): attribution stays as text, no link out
+        const noExitLinks =
+            findCourseOfLesson(this.props.lesson?.id)?.hideNavigation === true;
+        const attributionLink = (href, text) =>
+            noExitLinks ? (
+                <span>{text}</span>
+            ) : (
+                <a href={href} target="_blank" rel="noreferrer">
+                    {text}
+                </a>
+            );
         if (problem == null) {
             return <div></div>;
         }
@@ -2072,34 +2084,16 @@ class Problem extends React.Component {
                             {licenseName !== "" && licenseLink !== "" ? (
                                 <div>
                                     "{problem.title}" {translate('problem.Derivative')}&nbsp;
-                                    <a
-                                        href={oerLink}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                    >
-                                        "{oerName}"
-                                    </a>
+                                    {attributionLink(oerLink, <>"{oerName}"</>)}
                                     {translate('problem.Used')}&nbsp;
-                                    <a
-                                        href={licenseLink}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                    >
-                                        {licenseName}
-                                    </a>
+                                    {attributionLink(licenseLink, <>{licenseName}</>)}
                                 </div>
                             ) : (
                                 <div>
                                 {oerName !== "" && oerLink !== "" ? (
                                 <div>
                                     "{problem.title}" {translate('problem.Derivative')}&nbsp;
-                                    <a
-                                        href={oerLink}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                    >
-                                        "{oerName}"
-                                    </a>
+                                    {attributionLink(oerLink, <>"{oerName}"</>)}
                                 </div>
                             ) : (
                                 <></>
