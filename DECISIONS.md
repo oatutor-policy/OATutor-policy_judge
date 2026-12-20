@@ -13,7 +13,7 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 | # | Decision | Flag / where | Commit | Grill |
 |---|----------|--------------|--------|-------|
 | 1 | Three arms differ only in `chat_penalty_mode`: 0 = `OnOpen`, J = `AnswerReveal`, 1 = `Never` | `chat_penalty_mode` (upstream) | `5c014a0253` | Q3, Q5 |
-| 2 | 6 branches = arm × subject order, seeded from the Prolific PID (fallback `oats_user_id`); simple randomisation | meta-lesson `choose: 1` | pending | Q3, Q5 |
+| 2 | 6 branches = arm × subject order, seeded from the Prolific PID (fallback `oats_user_id`); simple randomisation | meta-lesson `choose: 1`, `getAssignmentSeed` | `853cd32a88` | Q3, Q5 |
 | 3 | Hints off on every lesson; with `giveStuHints: false` the empty hint panel and mobile hint button are hidden too | `giveStuHints`, `giveHintOnIncorrect`, `giveDynamicHint` = false | panel fix `61ba53c891` + `103fa58407` (column width unchanged, chat window covers the right side); flags pending | Q11 |
 | 4 | Mastery threshold 0.95, BKT 0.1/0.1/0.1/0.1 (upstream defaults, pinned) | study build script | `5c014a0253` | Q5, Q19b |
 | 5 | Tutor prompt `PROMPTv2b.txt` + model `gpt-4o`, identical across arms; used as is (the mastery value in the prompt judged negligible) | `chat_prompt`, `chat_model` | `5c014a0253` | Q18, G2-Q5 |
@@ -33,4 +33,5 @@ The policy study fork of [CAHLR/OATutor](https://github.com/CAHLR/OATutor). This
 | 19 | Items: College Algebra 2.2 (paper's set); equation items get "Write your answer as a full equation, including the equals sign." (neutral: an example `y = …` would give away the `x=1` item); no extra accepted answers | `content-files/build_policy_workbooks.py` | `9649dac6fe` | G2-Q15–Q17 |
 | 20 | Items: Stats 3.2, one KC "Mutually Exclusive Events", 3-5-3: pre/post Ind9, 13, 14; practice Ind10, 11, 12, 24 + Yes/No Ind16 (flagged in the analysis) | `content-files/build_policy_workbooks.py` | `9649dac6fe` | G2-Q14 |
 | 21 | Fixed lesson IDs set by the build (Tooling keeps pre-filled IDs); CI fails if an ID differs from `lessonIds.lock` | build scripts, `scripts/check-content.js`, `scripts/lessonIds.lock.json` | `9649dac6fe`, `8c10256014` | G2-Q19 |
-| 22 | Assignment check: 10k random PIDs uniform over 6 branches, deterministic, `oats_user_id` fallback; prints the 6 `TEST_` PIDs; runs in CI | `scripts/check-assignment.js` (new) | pending | G2-Q6 |
+| 22 | Assignment check: 10k random PIDs uniform over 6 branches, deterministic, `oats_user_id` fallback; prints the 6 `TEST_` PIDs; runs in CI | `scripts/check-assignment.js` (new), deploy workflow | `450e63a502` | G2-Q6 |
+| 23 | Every record carries the Prolific PID / STUDY_ID / SESSION_ID (kept in localStorage after the entry link) and the assigned branch (`meta_lesson_arm`); missing PID logs "n/a", the analysis keeps only 24-char Prolific ids | `Firebase.addMetaData`, `_studyContext` | `1bff21ee9e`, `4bbea1c73b` | Q8 |
